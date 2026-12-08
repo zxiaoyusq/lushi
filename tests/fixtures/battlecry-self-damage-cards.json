@@ -1,0 +1,49 @@
+[
+  {
+    "artist": "L. Lullabi & K. Turovec",
+    "attack": 2,
+    "cardClass": "NEUTRAL",
+    "collectible": true,
+    "cost": 2,
+    "dbfId": 86552,
+    "flavor": "贼来十步乃呼我！",
+    "health": 6,
+    "howToEarn": "完成教学后解锁。",
+    "howToEarnGolden": "总计赢得500场对战后解锁。",
+    "id": "CORE_ULD_271",
+    "mechanics": [
+      "BATTLECRY",
+      "TAUNT"
+    ],
+    "name": "受伤的托维尔人",
+    "rarity": "COMMON",
+    "set": "CORE",
+    "text": "<b>嘲讽</b>。<b>战吼：</b>对本随从造成3点伤害。",
+    "type": "MINION"
+  },
+  {
+    "artist": "Matt Dixon",
+    "attack": 4,
+    "cardClass": "NEUTRAL",
+    "collectible": true,
+    "cost": 7,
+    "dbfId": 106714,
+    "flavor": "请叫我伊利丹。多年前——具体多少年不知道——我的口袋里没几个金币，对艾泽拉斯世界上的一切又没什么兴趣。我觉得自己应该闯一闯，看看这个世界邪恶的一面……",
+    "health": 20,
+    "howToEarnGolden": "可以在<i>胜地历险记</i>奖励路线中获得该奖励。",
+    "id": "VAC_934",
+    "mechanics": [
+      "BATTLECRY",
+      "TAUNT"
+    ],
+    "name": "搁浅巨鲸",
+    "race": "BEAST",
+    "races": [
+      "BEAST"
+    ],
+    "rarity": "COMMON",
+    "set": "ISLAND_VACATION",
+    "text": "<b>嘲讽</b>。<b>战吼：</b>对本随从造成10点伤害。",
+    "type": "MINION"
+  }
+]

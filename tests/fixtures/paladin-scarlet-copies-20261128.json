@@ -1,0 +1,1885 @@
+{
+  "scope": "Standard Pure Paladin, game 3 turn 4. Before 14:49:14 duplicate-hand skips.",
+  "power_end_line": 17116,
+  "data_version": 37003,
+  "game_number": 3,
+  "game_type": "GT_RANKED",
+  "format_type": "FT_STANDARD",
+  "local_id": 1,
+  "players": {
+    "1": 2,
+    "2": 3
+  },
+  "options_id": 7,
+  "options_version": 4,
+  "entities": [
+    {
+      "id": 1,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "CARDTYPE": "GAME",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "1",
+        "937": "2",
+        "SPAWN_TIME_COUNT": "1",
+        "GAME_SEED": "396480627",
+        "STATE": "RUNNING",
+        "TURN": "4",
+        "10": "85",
+        "NEXT_STEP": "MAIN_END",
+        "STEP": "MAIN_ACTION",
+        "NUM_TURNS_IN_PLAY": "4",
+        "1882": "3",
+        "1323": "3"
+      }
+    },
+    {
+      "id": 2,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "PLAYER",
+        "PLAYER_ID": "1",
+        "HERO_ENTITY": "65",
+        "MAXHANDSIZE": "10",
+        "STARTHANDSIZE": "4",
+        "TEAM_ID": "1",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "2",
+        "MAXRESOURCES": "10",
+        "SPAWN_TIME_COUNT": "1",
+        "MAX_EXCAVATE_TIER": "3",
+        "PLAYSTATE": "PLAYING",
+        "2166": "72",
+        "467": "0",
+        "NUM_TURNS_LEFT": "1",
+        "TIMEOUT": "55",
+        "MULLIGAN_STATE": "DONE",
+        "NUM_TURNS_IN_PLAY": "4",
+        "1292": "1",
+        "CURRENT_PLAYER": "1",
+        "TURN": "2",
+        "RESOURCES": "2",
+        "3242": "0",
+        "NUM_CARDS_DRAWN_THIS_TURN": "1",
+        "995": "2",
+        "NUM_CARDS_PLAYED_THIS_TURN": "0",
+        "430": "0",
+        "NUM_SPELLS_PLAYED_THIS_GAME": "1",
+        "TEMP_RESOURCES": "0",
+        "COMBO_ACTIVE": "0",
+        "NUM_OPTIONS_PLAYED_THIS_TURN": "0",
+        "2245": "2",
+        "RESOURCES_USED": "0",
+        "NUM_RESOURCES_SPENT_THIS_GAME": "2",
+        "HEROPOWER_ACTIVATIONS_THIS_TURN": "0",
+        "1739": "0",
+        "NUM_TIMES_HERO_POWER_USED_THIS_GAME": "1"
+      }
+    },
+    {
+      "id": 3,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "PLAYER",
+        "PLAYER_ID": "2",
+        "HERO_ENTITY": "67",
+        "MAXHANDSIZE": "10",
+        "STARTHANDSIZE": "4",
+        "TEAM_ID": "2",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "3",
+        "MAXRESOURCES": "10",
+        "SPAWN_TIME_COUNT": "1",
+        "MAX_EXCAVATE_TIER": "3",
+        "PLAYSTATE": "PLAYING",
+        "CURRENT_PLAYER": "0",
+        "FIRST_PLAYER": "1",
+        "2166": "59",
+        "467": "0",
+        "NUM_TURNS_LEFT": "1",
+        "TIMEOUT": "75",
+        "MULLIGAN_STATE": "DONE",
+        "TURN": "2",
+        "NUM_TURNS_IN_PLAY": "4",
+        "RESOURCES": "2",
+        "NUM_CARDS_DRAWN_THIS_TURN": "0",
+        "995": "2",
+        "1854": "1",
+        "1292": "0",
+        "2245": "2",
+        "RESOURCES_USED": "2",
+        "NUM_RESOURCES_SPENT_THIS_GAME": "2",
+        "NUM_CARDS_PLAYED_THIS_TURN": "1",
+        "NUM_MINIONS_PLAYED_THIS_TURN": "1",
+        "COMBO_ACTIVE": "0",
+        "NUM_OPTIONS_PLAYED_THIS_TURN": "1"
+      }
+    },
+    {
+      "id": 4,
+      "card_id": "TIME_700",
+      "name": "时序光环",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "4",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "5",
+        "COST": "5",
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "PREMIUM": "0",
+        "CLASS": "PALADIN",
+        "RARITY": "COMMON",
+        "ZONE_POSITION": "0",
+        "478": "1",
+        "QUEST_PROGRESS_TOTAL": "3",
+        "1037": "1",
+        "1043": "0",
+        "1068": "0",
+        "1380": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "SPELL_SCHOOL": "5",
+        "1724": "1",
+        "OBJECTIVE": "1",
+        "2485": "0",
+        "3085": "0",
+        "PALADIN_AURA": "1",
+        "3908": "0",
+        "4472": "0",
+        "4904": "0",
+        "4997": "0",
+        "NUM_TURNS_IN_HAND": "1"
+      }
+    },
+    {
+      "id": 5,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "5"
+      }
+    },
+    {
+      "id": 6,
+      "card_id": "CATA_475",
+      "name": "破鳞盾卫",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "6",
+        "ZONE_POSITION": "3",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "6",
+        "479": "3",
+        "COST": "6",
+        "ATK": "3",
+        "HEALTH": "6",
+        "TRIGGER_VISUAL": "1",
+        "CLASS": "PALADIN",
+        "FACTION": "HORDE",
+        "RARITY": "COMMON",
+        "478": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "6",
+        "4472": "3",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4577": "1",
+        "4997": "6",
+        "NUM_TURNS_IN_HAND": "4"
+      }
+    },
+    {
+      "id": 7,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "7"
+      }
+    },
+    {
+      "id": 8,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "8"
+      }
+    },
+    {
+      "id": 9,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "9"
+      }
+    },
+    {
+      "id": 10,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "10"
+      }
+    },
+    {
+      "id": 11,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "11"
+      }
+    },
+    {
+      "id": 12,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "12"
+      }
+    },
+    {
+      "id": 13,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "13"
+      }
+    },
+    {
+      "id": 14,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "14"
+      }
+    },
+    {
+      "id": 15,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "15"
+      }
+    },
+    {
+      "id": 16,
+      "card_id": "CATA_479",
+      "name": "飞龙机动",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "16",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "4",
+        "COST": "4",
+        "TAG_SCRIPT_DATA_NUM_1": "123141",
+        "TAG_SCRIPT_DATA_NUM_2": "123142",
+        "CLASS": "PALADIN",
+        "FACTION": "NEUTRAL",
+        "RARITY": "EPIC",
+        "478": "1",
+        "1043": "0",
+        "1068": "0",
+        "1544": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "SPELL_SCHOOL": "5",
+        "SHATTER": "1",
+        "NUM_TURNS_IN_HAND": "1",
+        "ZONE_POSITION": "0",
+        "1037": "1"
+      }
+    },
+    {
+      "id": 17,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "17"
+      }
+    },
+    {
+      "id": 18,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "18"
+      }
+    },
+    {
+      "id": 19,
+      "card_id": "JAIL_516",
+      "name": "血色招募者",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "19",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "5",
+        "479": "4",
+        "COST": "5",
+        "ATK": "4",
+        "HEALTH": "4",
+        "CLASS": "PALADIN",
+        "RARITY": "RARE",
+        "BATTLECRY": "1",
+        "478": "1",
+        "1043": "0",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "4",
+        "4472": "4",
+        "4997": "4",
+        "NUM_TURNS_IN_HAND": "1",
+        "ZONE_POSITION": "0",
+        "1037": "1"
+      }
+    },
+    {
+      "id": 20,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "20"
+      }
+    },
+    {
+      "id": 21,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "21"
+      }
+    },
+    {
+      "id": 22,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "22"
+      }
+    },
+    {
+      "id": 23,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "23"
+      }
+    },
+    {
+      "id": 24,
+      "card_id": "JAIL_397",
+      "name": "指挥官碧阿崔克丝",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "24",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "5",
+        "479": "5",
+        "COST": "5",
+        "ATK": "5",
+        "HEALTH": "6",
+        "ELITE": "1",
+        "TAUNT": "1",
+        "CLASS": "PALADIN",
+        "RARITY": "LEGENDARY",
+        "REVEALED": "0",
+        "478": "1",
+        "START_OF_GAME_KEYWORD": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_SIGNATURE_QUALITY": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "MAX_SIDEBOARD_CARDS": "1",
+        "2936": "1",
+        "3085": "6",
+        "SIDEBOARD_TYPE": "3",
+        "ALLOWED_SIDEBOARD_SUBSET": "74",
+        "4472": "5",
+        "4688": "19660",
+        "SIDEBOARD_CARDS_COUNT_AS_MAX": "1",
+        "4818": "1",
+        "4997": "6",
+        "ZONE_POSITION": "0"
+      }
+    },
+    {
+      "id": 25,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "25"
+      }
+    },
+    {
+      "id": 26,
+      "card_id": "JAIL_327",
+      "name": "援军光环",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "26",
+        "ZONE_POSITION": "5",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "3",
+        "COST": "3",
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "PREMIUM": "0",
+        "CLASS": "PALADIN",
+        "RARITY": "RARE",
+        "478": "1",
+        "QUEST_PROGRESS_TOTAL": "3",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "1271": "0",
+        "COPIED_BY_KHADGAR": "0",
+        "1380": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "SPELL_SCHOOL": "5",
+        "1724": "1",
+        "OBJECTIVE": "1",
+        "2485": "0",
+        "3085": "0",
+        "PALADIN_AURA": "1",
+        "3669": "0",
+        "3908": "0",
+        "4472": "0",
+        "4904": "0",
+        "4997": "0",
+        "NUM_TURNS_IN_HAND": "3",
+        "1570": "2"
+      }
+    },
+    {
+      "id": 27,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "27"
+      }
+    },
+    {
+      "id": 28,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "28"
+      }
+    },
+    {
+      "id": 29,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "29"
+      }
+    },
+    {
+      "id": 30,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "30"
+      }
+    },
+    {
+      "id": 31,
+      "card_id": "TIME_019",
+      "name": "时间流具象",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "31",
+        "ZONE_POSITION": "2",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "4",
+        "479": "3",
+        "COST": "4",
+        "ATK": "3",
+        "HEALTH": "3",
+        "PREMIUM": "1",
+        "CLASS": "PALADIN",
+        "CARDRACE": "ELEMENTAL",
+        "RARITY": "RARE",
+        "BATTLECRY": "1",
+        "478": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "3",
+        "4472": "3",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4997": "3",
+        "NUM_TURNS_IN_HAND": "4"
+      }
+    },
+    {
+      "id": 32,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "32"
+      }
+    },
+    {
+      "id": 33,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "33"
+      }
+    },
+    {
+      "id": 34,
+      "card_id": "JAIL_328",
+      "name": "血色斗士",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "ZONE": "SETASIDE",
+        "ENTITY_ID": "34",
+        "CLASS": "PALADIN",
+        "RARITY": "COMMON",
+        "DEATHRATTLE": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1"
+      }
+    },
+    {
+      "id": 35,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "35"
+      }
+    },
+    {
+      "id": 36,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "36"
+      }
+    },
+    {
+      "id": 37,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "37"
+      }
+    },
+    {
+      "id": 38,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "38"
+      }
+    },
+    {
+      "id": 39,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "39"
+      }
+    },
+    {
+      "id": 40,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "40"
+      }
+    },
+    {
+      "id": 41,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "41"
+      }
+    },
+    {
+      "id": 42,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "42"
+      }
+    },
+    {
+      "id": 43,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "43"
+      }
+    },
+    {
+      "id": 44,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "44",
+        "ZONE_POSITION": "1"
+      }
+    },
+    {
+      "id": 45,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "45"
+      }
+    },
+    {
+      "id": 46,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "46"
+      }
+    },
+    {
+      "id": 47,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "47"
+      }
+    },
+    {
+      "id": 48,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "48"
+      }
+    },
+    {
+      "id": 49,
+      "card_id": "CORE_NEW1_023",
+      "name": "精灵龙",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "49",
+        "ZONE_POSITION": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "3",
+        "COST": "2",
+        "ATK": "3",
+        "HEALTH": "2",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "DRAGON",
+        "RARITY": "COMMON",
+        "JUST_PLAYED": "0",
+        "NUM_TURNS_IN_HAND": "3",
+        "478": "2",
+        "858": "609",
+        "1043": "1",
+        "1068": "0",
+        "ELUSIVE": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "3557": "3",
+        "4472": "3",
+        "4997": "2",
+        "1196": "0",
+        "EXHAUSTED": "1",
+        "CANT_BE_TARGETED_BY_SPELLS": "1",
+        "CANT_BE_TARGETED_BY_HERO_POWERS": "1",
+        "NUM_TURNS_IN_PLAY": "1"
+      }
+    },
+    {
+      "id": 50,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "50"
+      }
+    },
+    {
+      "id": 51,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "51"
+      }
+    },
+    {
+      "id": 52,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "52"
+      }
+    },
+    {
+      "id": 53,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "53",
+        "ZONE_POSITION": "3"
+      }
+    },
+    {
+      "id": 54,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "54"
+      }
+    },
+    {
+      "id": 55,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "55"
+      }
+    },
+    {
+      "id": 56,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "56"
+      }
+    },
+    {
+      "id": 57,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "57"
+      }
+    },
+    {
+      "id": 58,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "58"
+      }
+    },
+    {
+      "id": 59,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "59",
+        "ZONE_POSITION": "4"
+      }
+    },
+    {
+      "id": 60,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "60"
+      }
+    },
+    {
+      "id": 61,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "61"
+      }
+    },
+    {
+      "id": 62,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "62"
+      }
+    },
+    {
+      "id": 63,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "63"
+      }
+    },
+    {
+      "id": 64,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "64",
+        "ZONE_POSITION": "2"
+      }
+    },
+    {
+      "id": 65,
+      "card_id": "HERO_04f",
+      "name": "骑士乌瑟尔",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "HERO",
+        "HEALTH": "30",
+        "PREMIUM": "1",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "65",
+        "CLASS": "PALADIN",
+        "FACTION": "NEUTRAL",
+        "RARITY": "FREE",
+        "HERO_POWER": "65542",
+        "SPAWN_TIME_COUNT": "1",
+        "EMOTECHARACTER": "13",
+        "HAS_ACTIVATE_POWER": "1",
+        "EMOTECLASS": "4",
+        "3085": "30",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "4"
+      }
+    },
+    {
+      "id": 66,
+      "card_id": "HERO_04fbp",
+      "name": "援军",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "HERO_POWER",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "COST": "2",
+        "PREMIUM": "1",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "66",
+        "CLASS": "PALADIN",
+        "FACTION": "NEUTRAL",
+        "RARITY": "FREE",
+        "CREATOR": "65",
+        "1037": "1",
+        "1086": "65543",
+        "CREATOR_DBID": "61886",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "4",
+        "HEROPOWER_ACTIVATIONS_THIS_TURN": "0",
+        "EXHAUSTED": "0"
+      }
+    },
+    {
+      "id": 67,
+      "card_id": "HERO_08",
+      "name": "吉安娜·普罗德摩尔",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "HERO",
+        "HEALTH": "30",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "67",
+        "CLASS": "MAGE",
+        "FACTION": "NEUTRAL",
+        "RARITY": "FREE",
+        "HERO_POWER": "807",
+        "SPAWN_TIME_COUNT": "1",
+        "EMOTECHARACTER": "26",
+        "HAS_ACTIVATE_POWER": "1",
+        "EMOTECLASS": "8",
+        "3085": "30",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "4"
+      }
+    },
+    {
+      "id": 68,
+      "card_id": "HERO_08bp",
+      "name": "火焰冲击",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "HERO_POWER",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "COST": "2",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "68",
+        "CLASS": "MAGE",
+        "FACTION": "NEUTRAL",
+        "RARITY": "FREE",
+        "CREATOR": "67",
+        "1037": "2",
+        "1086": "2739",
+        "CREATOR_DBID": "637",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "4"
+      }
+    },
+    {
+      "id": 69,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "69",
+        "DISPLAYED_CREATOR": "24"
+      }
+    },
+    {
+      "id": 70,
+      "card_id": "JAIL_328",
+      "name": "血色斗士",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "70",
+        "DISPLAYED_CREATOR": "24",
+        "ZONE_POSITION": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "CLASS": "PALADIN",
+        "RARITY": "COMMON",
+        "DEATHRATTLE": "1",
+        "CREATOR": "24",
+        "1037": "1",
+        "1068": "0",
+        "CREATOR_DBID": "126621",
+        "SPAWN_TIME_COUNT": "1",
+        "COPIED_FROM_ENTITY_ID": "34",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "3669": "0",
+        "4472": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4741": "1",
+        "4901": "0",
+        "4997": "2",
+        "NUM_TURNS_IN_HAND": "4"
+      }
+    },
+    {
+      "id": 71,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "71",
+        "DISPLAYED_CREATOR": "24"
+      }
+    },
+    {
+      "id": 72,
+      "card_id": "JAIL_328",
+      "name": "血色斗士",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "72",
+        "DISPLAYED_CREATOR": "24",
+        "ZONE_POSITION": "6",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "CLASS": "PALADIN",
+        "RARITY": "COMMON",
+        "DEATHRATTLE": "1",
+        "CREATOR": "24",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "CREATOR_DBID": "126621",
+        "1380": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "COPIED_FROM_ENTITY_ID": "34",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "3669": "0",
+        "4472": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4741": "1",
+        "4901": "0",
+        "4997": "2",
+        "NUM_TURNS_IN_HAND": "1",
+        "1570": "4"
+      }
+    },
+    {
+      "id": 73,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "73",
+        "DISPLAYED_CREATOR": "24"
+      }
+    },
+    {
+      "id": 74,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "74",
+        "DISPLAYED_CREATOR": "24"
+      }
+    },
+    {
+      "id": 75,
+      "card_id": "JAIL_328",
+      "name": "血色斗士",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "75",
+        "DISPLAYED_CREATOR": "24",
+        "ZONE_POSITION": "4",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "CLASS": "PALADIN",
+        "RARITY": "COMMON",
+        "DEATHRATTLE": "1",
+        "CREATOR": "24",
+        "1037": "1",
+        "1068": "0",
+        "CREATOR_DBID": "126621",
+        "SPAWN_TIME_COUNT": "1",
+        "COPIED_FROM_ENTITY_ID": "34",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "3669": "0",
+        "4472": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4741": "1",
+        "4901": "0",
+        "4997": "2",
+        "NUM_TURNS_IN_HAND": "4"
+      }
+    },
+    {
+      "id": 76,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "76",
+        "DISPLAYED_CREATOR": "24"
+      }
+    },
+    {
+      "id": 77,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "77",
+        "DISPLAYED_CREATOR": "24"
+      }
+    },
+    {
+      "id": 78,
+      "card_id": "JAIL_328",
+      "name": "血色斗士",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "78",
+        "DISPLAYED_CREATOR": "24",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "CLASS": "PALADIN",
+        "RARITY": "COMMON",
+        "DEATHRATTLE": "1",
+        "CREATOR": "24",
+        "1037": "1",
+        "1068": "0",
+        "CREATOR_DBID": "126621",
+        "SPAWN_TIME_COUNT": "1",
+        "COPIED_FROM_ENTITY_ID": "34",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "3669": "0",
+        "4472": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4741": "1",
+        "4901": "0",
+        "4997": "2",
+        "NUM_TURNS_IN_HAND": "1",
+        "ZONE_POSITION": "0"
+      }
+    },
+    {
+      "id": 79,
+      "card_id": "TTN_COIN2",
+      "name": "幸运币",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "SPELL",
+        "ZONE": "GRAVEYARD",
+        "ENTITY_ID": "79",
+        "CLASS": "NEUTRAL",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_HAND": "2",
+        "CREATOR": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "COIN_CARD": "1",
+        "4901": "0",
+        "JUST_PLAYED": "1",
+        "3557": "5",
+        "1068": "0",
+        "COST": "0"
+      }
+    },
+    {
+      "id": 89,
+      "card_id": "CS2_101t7",
+      "name": "白银之手新兵",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "MINION",
+        "1196": "0",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "479": "1",
+        "COST": "1",
+        "ATK": "1",
+        "HEALTH": "1",
+        "PREMIUM": "1",
+        "EXHAUSTED": "0",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "89",
+        "CLASS": "PALADIN",
+        "RARITY": "FREE",
+        "ZONE_POSITION": "1",
+        "CREATOR": "66",
+        "1037": "1",
+        "1254": "66",
+        "CREATOR_DBID": "65542",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "3444": "1",
+        "4901": "0",
+        "NUM_TURNS_IN_PLAY": "2"
+      }
+    }
+  ],
+  "options": [
+    {
+      "index": 0,
+      "kind": "END_TURN",
+      "entity_id": 0,
+      "error": "INVALID",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 1,
+      "kind": "POWER",
+      "entity_id": 70,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 2,
+      "kind": "POWER",
+      "entity_id": 75,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 3,
+      "kind": "POWER",
+      "entity_id": 72,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 4,
+      "kind": "POWER",
+      "entity_id": 66,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 5,
+      "kind": "POWER",
+      "entity_id": 89,
+      "error": "NONE",
+      "targets": [
+        67,
+        49
+      ],
+      "has_targets": true,
+      "subs": []
+    },
+    {
+      "index": 6,
+      "kind": "POWER",
+      "entity_id": 31,
+      "error": "REQ_ENOUGH_MANA",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 7,
+      "kind": "POWER",
+      "entity_id": 6,
+      "error": "REQ_ENOUGH_MANA",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 8,
+      "kind": "POWER",
+      "entity_id": 26,
+      "error": "REQ_ENOUGH_MANA",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 9,
+      "kind": "POWER",
+      "entity_id": 65,
+      "error": "REQ_ATTACK_GREATER_THAN_0",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 10,
+      "kind": "POWER",
+      "entity_id": 67,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 11,
+      "kind": "POWER",
+      "entity_id": 68,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 12,
+      "kind": "POWER",
+      "entity_id": 49,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    }
+  ],
+  "cards": [
+    {
+      "id": "CATA_472",
+      "name": "灵感之槌",
+      "dbfId": 123106,
+      "type": "WEAPON",
+      "cardClass": "PALADIN",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "text": "<b>亡语：</b>随机触发一个友方随从的回合结束效果。",
+      "mechanics": [
+        "DEATHRATTLE"
+      ],
+      "collectible": true,
+      "rarity": "COMMON"
+    },
+    {
+      "id": "CATA_473",
+      "name": "诺兹多姆，青铜守护巨龙",
+      "dbfId": 123109,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "text": "在你的回合结束时，使你的随从获得<b>圣盾</b>，已有圣盾的随从改为获得+3/+3。",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "collectible": true,
+      "rarity": "LEGENDARY"
+    },
+    {
+      "id": "CATA_474",
+      "name": "矛心哨卫",
+      "dbfId": 123112,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "text": "在你的回合结束时，&随机获取一张神圣法术牌，其法力值消耗减少（3）点。",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "collectible": true,
+      "rarity": "RARE"
+    },
+    {
+      "id": "CATA_475",
+      "name": "破鳞盾卫",
+      "dbfId": 123114,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 6,
+      "attack": 3,
+      "health": 6,
+      "text": "在你的回合结束时，&对所有敌人造成2点伤害。",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "collectible": true,
+      "rarity": "COMMON"
+    },
+    {
+      "id": "CATA_479",
+      "name": "飞龙机动",
+      "dbfId": 123139,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 4,
+      "text": "<b>裂变</b>\n召唤两条4/2的幼龙。使你的随从获得+1攻击力和<b>圣盾</b>。123141召唤两条4/2的幼龙。使你的随从获得+1攻击力和<b>圣盾</b>。",
+      "collectible": true,
+      "rarity": "EPIC",
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "CATA_480",
+      "name": "沙怒光环",
+      "dbfId": 123691,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 3,
+      "text": "你的随从的回合结束效果会触发两次。持续3回合。",
+      "collectible": true,
+      "rarity": "RARE",
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "CORE_CS2_093",
+      "name": "奉献",
+      "dbfId": 69532,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 3,
+      "text": "对所有敌人造成$2点伤害。",
+      "collectible": true,
+      "rarity": "COMMON",
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "CORE_ICC_038",
+      "name": "正义保护者",
+      "dbfId": 69705,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 1,
+      "attack": 1,
+      "health": 1,
+      "text": "<b>嘲讽</b>\n<b>圣盾</b>",
+      "mechanics": [
+        "DIVINE_SHIELD",
+        "TAUNT"
+      ],
+      "collectible": true,
+      "rarity": "COMMON"
+    },
+    {
+      "id": "CORE_NEW1_023",
+      "name": "精灵龙",
+      "dbfId": 76329,
+      "type": "MINION",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "attack": 3,
+      "health": 2,
+      "text": "<b>扰魔</b>",
+      "mechanics": [
+        "ELUSIVE"
+      ],
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "collectible": true,
+      "rarity": "COMMON"
+    },
+    {
+      "id": "CS2_101t7",
+      "name": "白银之手新兵",
+      "dbfId": 105922,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 1,
+      "attack": 1,
+      "health": 1,
+      "rarity": "FREE"
+    },
+    {
+      "id": "END_011",
+      "name": "加速光环",
+      "dbfId": 121150,
+      "type": "SPELL",
+      "classes": [
+        "DRUID",
+        "PALADIN"
+      ],
+      "cost": 2,
+      "text": "在你的回合开始时，获得一个临时的法力水晶。持续\n3回合。",
+      "collectible": true,
+      "rarity": "COMMON",
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "HERO_04f",
+      "name": "骑士乌瑟尔",
+      "dbfId": 61886,
+      "type": "HERO",
+      "cardClass": "PALADIN",
+      "health": 30,
+      "collectible": true,
+      "rarity": "FREE"
+    },
+    {
+      "id": "HERO_04fbp",
+      "name": "援军",
+      "dbfId": 65542,
+      "type": "HERO_POWER",
+      "cardClass": "PALADIN",
+      "cost": 2,
+      "text": "<b>英雄技能</b>\n召唤一个{0}的白银之手新兵。",
+      "rarity": "FREE"
+    },
+    {
+      "id": "HERO_08",
+      "name": "吉安娜·普罗德摩尔",
+      "dbfId": 637,
+      "type": "HERO",
+      "cardClass": "MAGE",
+      "health": 30,
+      "collectible": true,
+      "rarity": "FREE"
+    },
+    {
+      "id": "HERO_08bp",
+      "name": "火焰冲击",
+      "dbfId": 807,
+      "type": "HERO_POWER",
+      "cardClass": "MAGE",
+      "cost": 2,
+      "text": "<b>英雄技能</b>\n造成$1点伤害。",
+      "rarity": "FREE"
+    },
+    {
+      "id": "JAIL_035",
+      "name": "警戒哨卫",
+      "dbfId": 125660,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "text": "<b>嘲讽</b>。<b>战吼：</b>如果你的牌库中没有中立卡牌，召唤两个警戒哨卫。",
+      "mechanics": [
+        "BATTLECRY",
+        "TAUNT"
+      ],
+      "collectible": true,
+      "rarity": "RARE"
+    },
+    {
+      "id": "JAIL_327",
+      "name": "援军光环",
+      "dbfId": 126617,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 3,
+      "text": "在你的回合结束时，从你的牌库中召唤一个法力值消耗小于或等于（2）点的随从。持续3回合。",
+      "collectible": true,
+      "rarity": "RARE",
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "JAIL_328",
+      "name": "血色斗士",
+      "dbfId": 126618,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "text": "<b>亡语：</b>如果你的牌库中没有中立卡牌，&随机获取一张圣骑士牌，其法力值消耗减少（2）点。",
+      "mechanics": [
+        "DEATHRATTLE"
+      ],
+      "collectible": true,
+      "rarity": "COMMON"
+    },
+    {
+      "id": "JAIL_397",
+      "name": "指挥官碧阿崔克丝",
+      "dbfId": 126621,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 5,
+      "attack": 5,
+      "health": 6,
+      "text": "<b>嘲讽</b>。构筑套牌时，选择一张法力值消耗为（2）的随从牌。它的十张复制会加入你的套牌！",
+      "mechanics": [
+        "START_OF_GAME_KEYWORD",
+        "TAUNT"
+      ],
+      "collectible": true,
+      "rarity": "LEGENDARY"
+    },
+    {
+      "id": "JAIL_516",
+      "name": "血色招募者",
+      "dbfId": 127319,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "text": "<b>战吼：</b>从你的牌库中召唤两个法力值消耗小于或等于（2）点的随从，并使其获得<b>突袭</b>。",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "collectible": true,
+      "rarity": "RARE"
+    },
+    {
+      "id": "TIME_009",
+      "name": "明日巨匠格尔宾",
+      "dbfId": 119918,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 8,
+      "attack": 6,
+      "health": 6,
+      "text": "<b>奇闻</b>\n<b>战吼：</b>将每种不同的光环从你的牌库中置入战场。",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "race": "MECHANICAL",
+      "races": [
+        "MECHANICAL"
+      ],
+      "collectible": true,
+      "rarity": "LEGENDARY"
+    },
+    {
+      "id": "TIME_009t1",
+      "name": "侏儒光环",
+      "dbfId": 119919,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 4,
+      "text": "<b>可交易</b>\n在你的回合结束时，为你的所有角色恢复#4点生命值。持续3回合。",
+      "mechanics": [
+        "TRADEABLE"
+      ],
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "TIME_009t2",
+      "name": "梅卡托克的光环",
+      "dbfId": 119920,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 5,
+      "text": "<b>可交易</b>\n在你的回合结束时，随机使一个友方随从获得+4/+4和<b>圣盾</b>。持续3回合。",
+      "mechanics": [
+        "TRADEABLE"
+      ],
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "TIME_019",
+      "name": "时间流具象",
+      "dbfId": 120011,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 4,
+      "attack": 3,
+      "health": 3,
+      "text": "<b>战吼：</b>如果你控制着光环，&对所有敌人造成3点伤害。",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "collectible": true,
+      "rarity": "RARE"
+    },
+    {
+      "id": "TIME_700",
+      "name": "时序光环",
+      "dbfId": 120644,
+      "type": "SPELL",
+      "cardClass": "PALADIN",
+      "cost": 5,
+      "text": "在你的回合\n结束时，召唤一条3/5并具有<b>嘲讽</b>的龙。持续3回合。",
+      "collectible": true,
+      "rarity": "COMMON",
+      "spellSchool": "HOLY"
+    },
+    {
+      "id": "TLC_438",
+      "name": "紫色珍鳃鱼人",
+      "dbfId": 117562,
+      "type": "MINION",
+      "cardClass": "PALADIN",
+      "cost": 2,
+      "attack": 1,
+      "health": 2,
+      "text": "<b>战吼：</b>从你的牌库中随机施放一个法力值消耗小于或等于（2）点的法术<i>（尽可能以本随从为目标）</i>。",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "race": "MURLOC",
+      "races": [
+        "MURLOC"
+      ],
+      "collectible": true,
+      "rarity": "RARE"
+    },
+    {
+      "id": "TTN_COIN2",
+      "name": "幸运币",
+      "dbfId": 102179,
+      "type": "SPELL",
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "text": "在本回合中，获得一个\n法力水晶。"
+    },
+    {
+      "id": "BE_285",
+      "name": "拼接骑士",
+      "dbfId": 130315,
+      "type": "MINION",
+      "cardClass": "DEATHKNIGHT",
+      "cost": 2,
+      "attack": 3,
+      "health": 4,
+      "text": "<b>吸血</b>",
+      "mechanics": [
+        "LIFESTEAL"
+      ],
+      "collectible": true
+    },
+    {
+      "id": "BE_552",
+      "name": "喷火器",
+      "dbfId": 129820,
+      "type": "WEAPON",
+      "cardClass": "HUNTER",
+      "cost": 3,
+      "attack": 3,
+      "health": 2,
+      "text": "在你的英雄攻击后，&获取一张超负荷运转。",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "collectible": true
+    },
+    {
+      "id": "BE_553",
+      "name": "修补",
+      "dbfId": 129821,
+      "type": "SPELL",
+      "cardClass": "HUNTER",
+      "cost": 1,
+      "text": "<b>拼装</b>一张机械牌。获取一张超负荷运转。",
+      "collectible": true
+    },
+    {
+      "id": "BE_784",
+      "name": "亚煞极，泰坦杀神",
+      "dbfId": 131851,
+      "type": "MINION",
+      "cardClass": "NEUTRAL",
+      "cost": 9,
+      "attack": 10,
+      "health": 10,
+      "text": "<b>古神</b>\n<b>战吼：</b>如果你在本局对战中消耗了30点法力值用于随从牌上，获得<b>免疫</b>1回合。<i>（还剩{0}点！）</i>@<b>古神</b>\n<b>战吼：</b>如果你在本局对战中消耗了30点法力值用于随从牌上，获得<b>免疫</b>1回合。<i>（已经就绪！）</i>@<b>古神</b>\n<b>战吼：</b>如果你在本局对战中消耗了30点法力值用于随从牌上，获得<b>免疫</b>1回合。",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "collectible": true
+    }
+  ],
+  "deck_code": "AAECAb7jAwicnwTuqAfvqAfwqAflwQfowQerxged3QcLyaAEupYHy6kHxK4HvrIH4sEH6sEHg8IH3NUHmd0H1+IHAAEBmt0Hnd0HAAA="
+}

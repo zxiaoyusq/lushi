@@ -1,0 +1,32 @@
+[
+  {
+    "fixture": "ticket_cost_current.png",
+    "source": "session-20261116-010745-error.png",
+    "label": "通票",
+    "label_point": [
+      0.7542317708333334,
+      0.8175
+    ],
+    "expected": 1
+  },
+  {
+    "fixture": "ticket_cost_initial.png",
+    "source": "session-20261116-002803-error.png",
+    "label": "通票",
+    "label_point": [
+      0.7542317708333334,
+      0.8175
+    ],
+    "expected": 1
+  },
+  {
+    "fixture": "ticket_cost_start_button.png",
+    "source": "session-20261107-174307-error.png",
+    "label": "开始",
+    "label_point": [
+      0.7532552083333334,
+      0.765
+    ],
+    "expected": null
+  }
+]

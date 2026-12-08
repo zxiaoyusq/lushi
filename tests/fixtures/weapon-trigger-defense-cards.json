@@ -1,0 +1,45 @@
+[
+  {
+    "artist": "Ben Thompson",
+    "attack": 1,
+    "cardClass": "PALADIN",
+    "collectible": true,
+    "cost": 4,
+    "dbfId": 95722,
+    "durability": 0,
+    "flavor": "这种悲伤刺痛的不光只是心。",
+    "health": 4,
+    "id": "CORE_ICC_071",
+    "mechanics": [
+      "TRIGGER_VISUAL"
+    ],
+    "name": "光之悲恸",
+    "rarity": "EPIC",
+    "referencedTags": [
+      "DIVINE_SHIELD"
+    ],
+    "set": "CORE_HIDDEN",
+    "text": "在一个友方随从失去<b>圣盾</b>后，获得+1攻击力。",
+    "type": "WEAPON"
+  },
+  {
+    "artist": "Akkapoj T.",
+    "attack": 2,
+    "cardClass": "WARRIOR",
+    "collectible": true,
+    "cost": 3,
+    "dbfId": 50595,
+    "durability": 0,
+    "flavor": "“这些徽章来之不易。这个是挨鞭子拿到的，这个是挨针扎拿到的……”",
+    "health": 4,
+    "id": "TRL_360",
+    "mechanics": [
+      "TRIGGER_VISUAL"
+    ],
+    "name": "领主之鞭",
+    "rarity": "COMMON",
+    "set": "TROLL",
+    "text": "在你使用一张随从牌后，对其造成1点伤害。",
+    "type": "WEAPON"
+  }
+]

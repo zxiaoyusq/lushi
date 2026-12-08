@@ -1,0 +1,4 @@
+Pillow==12.3.0
+numpy==2.2.6
+rapidocr_onnxruntime==1.4.4
+cryptography==50.0.2

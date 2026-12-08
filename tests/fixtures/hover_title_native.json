@@ -1,0 +1,46 @@
+[
+  {
+    "fixture": "hover_title_native_try1.png",
+    "title": {
+      "text": "膨水蟹",
+      "score": 0.7892089386781057,
+      "x": 0.4267578125,
+      "y": 0.745,
+      "width": 0.055338541666666664,
+      "height": 0.0475
+    }
+  },
+  {
+    "fixture": "hover_title_native_try3.png",
+    "title": {
+      "text": "混沌之眼",
+      "score": 0.9967980086803436,
+      "x": 0.3723958333333333,
+      "y": 0.74625,
+      "width": 0.06770833333333333,
+      "height": 0.0475
+    }
+  },
+  {
+    "fixture": "hover_title_native_try5.png",
+    "title": {
+      "text": "狗头人矿工",
+      "score": 0.9995052576065063,
+      "x": 0.474609375,
+      "y": 0.74625,
+      "width": 0.08203125,
+      "height": 0.05
+    }
+  },
+  {
+    "fixture": "hover_title_native_try6.png",
+    "title": {
+      "text": "膨水蟹",
+      "score": 0.7783376276493073,
+      "x": 0.4267578125,
+      "y": 0.745,
+      "width": 0.055338541666666664,
+      "height": 0.0475
+    }
+  }
+]

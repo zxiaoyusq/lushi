@@ -1,0 +1,40 @@
+D 02:49:06.7030782 GameState.DebugPrintEntitiesChosen() - id=4 Player=Local EntitiesCount=1
+D 02:49:06.7030782 GameState.DebugPrintEntitiesChosen() -   Entities[0]=[entityName=邪能响尾蛇 id=99 zone=SETASIDE zonePos=0 cardId=CORE_WC_701 player=2]
+D 02:49:07.1852834 GameState.DebugPrintPowerList() - Count=133
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFTABLE_SECOND_HALF_DBID value=117030 DEF CHANGE
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFTABLE_SECOND_HALF_DBID value=117030 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=邪能响尾蛇 id=99 zone=SETASIDE zonePos=0 cardId=CORE_WC_701 player=2] tag=4741 value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=邪能响尾蛇 id=99 zone=SETASIDE zonePos=0 cardId=CORE_WC_701 player=2] tag=LAST_AFFECTED_BY value=60 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=邪能响尾蛇 id=99 zone=SETASIDE zonePos=0 cardId=CORE_WC_701 player=2] tag=1068 value=4 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=邪能响尾蛇 id=99 zone=SETASIDE zonePos=0 cardId=CORE_WC_701 player=2] tag=1068 value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=邪能响尾蛇 id=99 zone=SETASIDE zonePos=0 cardId=CORE_WC_701 player=2] tag=ZONE value=GRAVEYARD 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=HAS_ACTIVATE_POWER value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=COST value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=ATK value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=HEALTH value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=858 value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=OUTCAST value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=SPAWN_TIME_COUNT value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFTABLE_OUTPUT_POWER value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFTABLE_SECOND_HALF_DBID value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=COST value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=ATK value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=HEALTH value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=858 value=58170 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=OUTCAST value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFTABLE_OUTPUT_POWER value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFTABLE_SECOND_HALF_DBID value=117030 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=HAS_ACTIVATE_POWER value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=4973 value=99 DEF CHANGE
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=4973 value=99 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=ASSEMBLED_MINION value=1 DEF CHANGE
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=ASSEMBLED_MINION value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=DISPLAYED_CREATOR value=60 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=4741 value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=LAST_AFFECTED_BY value=60 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=1068 value=3 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=1068 value=0 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=ZONE value=HAND 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=NUM_TURNS_IN_HAND value=1 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=ZONE_POSITION value=4 
+D 02:49:07.1852834 GameState.DebugPrintPower() - TAG_CHANGE Entity=[entityName=火色魔印奔行者 id=95 zone=SETASIDE zonePos=0 cardId=CORE_BT_480 player=2] tag=CRAFT value=1 

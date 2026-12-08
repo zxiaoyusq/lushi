@@ -1,0 +1,2696 @@
+{
+  "provenance": "Power game13 before stopped WW_423 input 02:58:50, no SendOption for that planned action",
+  "local_id": 1,
+  "players": {
+    "1": 2,
+    "2": 3
+  },
+  "entities": [
+    {
+      "id": 1,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "CARDTYPE": "GAME",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "1",
+        "937": "5519",
+        "SPAWN_TIME_COUNT": "1",
+        "GAME_SEED": "960691931",
+        "STATE": "RUNNING",
+        "TURN": "10",
+        "10": "85",
+        "NEXT_STEP": "MAIN_END",
+        "STEP": "MAIN_ACTION",
+        "NUM_TURNS_IN_PLAY": "10",
+        "1882": "9",
+        "1323": "18",
+        "PROPOSED_ATTACKER": "0",
+        "PROPOSED_DEFENDER": "0",
+        "1710": "0",
+        "NUM_MINIONS_KILLED_THIS_TURN": "0"
+      }
+    },
+    {
+      "id": 2,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "PLAYER",
+        "PLAYER_ID": "1",
+        "HERO_ENTITY": "64",
+        "MAXHANDSIZE": "10",
+        "STARTHANDSIZE": "4",
+        "TEAM_ID": "1",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "2",
+        "MAXRESOURCES": "10",
+        "SPAWN_TIME_COUNT": "1",
+        "MAX_EXCAVATE_TIER": "2",
+        "PLAYSTATE": "PLAYING",
+        "2166": "23",
+        "467": "0",
+        "NUM_TURNS_LEFT": "1",
+        "TIMEOUT": "75",
+        "MULLIGAN_STATE": "DONE",
+        "NUM_TURNS_IN_PLAY": "10",
+        "1292": "1",
+        "CURRENT_PLAYER": "1",
+        "TURN": "5",
+        "RESOURCES": "5",
+        "NUM_CARDS_DRAWN_THIS_TURN": "1",
+        "995": "5",
+        "NUM_CARDS_PLAYED_THIS_TURN": "0",
+        "430": "0",
+        "NUM_SPELLS_PLAYED_THIS_GAME": "1",
+        "TEMP_RESOURCES": "0",
+        "COMBO_ACTIVE": "0",
+        "NUM_OPTIONS_PLAYED_THIS_TURN": "0",
+        "2245": "11",
+        "RESOURCES_USED": "0",
+        "NUM_RESOURCES_SPENT_THIS_GAME": "11",
+        "NUM_MINIONS_PLAYED_THIS_TURN": "0",
+        "NUM_MINIONS_PLAYER_KILLED_THIS_TURN": "0",
+        "NUM_FRIENDLY_MINIONS_THAT_DIED_THIS_TURN": "0",
+        "NUM_FRIENDLY_MINIONS_THAT_DIED_THIS_GAME": "1",
+        "CORPSES": "1",
+        "HEROPOWER_ACTIVATIONS_THIS_TURN": "0",
+        "1739": "0",
+        "NUM_TIMES_HERO_POWER_USED_THIS_GAME": "1",
+        "2335": "1",
+        "NUM_FRIENDLY_MINIONS_THAT_ATTACKED_THIS_TURN": "0",
+        "464": "0",
+        "1853": "2",
+        "4453": "0",
+        "DAMAGE_DEALT_TO_HERO_LAST_TURN": "0",
+        "1575": "0"
+      }
+    },
+    {
+      "id": 3,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "PLAYER",
+        "PLAYER_ID": "2",
+        "HERO_ENTITY": "66",
+        "MAXHANDSIZE": "10",
+        "STARTHANDSIZE": "4",
+        "TEAM_ID": "2",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "3",
+        "MAXRESOURCES": "10",
+        "SPAWN_TIME_COUNT": "1",
+        "MAX_EXCAVATE_TIER": "3",
+        "PLAYSTATE": "PLAYING",
+        "CURRENT_PLAYER": "0",
+        "FIRST_PLAYER": "1",
+        "2166": "35",
+        "467": "0",
+        "NUM_TURNS_LEFT": "1",
+        "TIMEOUT": "75",
+        "MULLIGAN_STATE": "DONE",
+        "TURN": "5",
+        "NUM_TURNS_IN_PLAY": "10",
+        "RESOURCES": "5",
+        "NUM_CARDS_DRAWN_THIS_TURN": "0",
+        "995": "5",
+        "1854": "2",
+        "1292": "0",
+        "2245": "13",
+        "RESOURCES_USED": "5",
+        "NUM_RESOURCES_SPENT_THIS_GAME": "13",
+        "HEROPOWER_ACTIVATIONS_THIS_TURN": "0",
+        "1739": "0",
+        "NUM_TIMES_HERO_POWER_USED_THIS_GAME": "1",
+        "NUM_OPTIONS_PLAYED_THIS_TURN": "4",
+        "NUM_FRIENDLY_MINIONS_THAT_ATTACKED_THIS_TURN": "0",
+        "NUM_MINIONS_PLAYER_KILLED_THIS_TURN": "0",
+        "NUM_FRIENDLY_MINIONS_THAT_DIED_THIS_TURN": "0",
+        "NUM_FRIENDLY_MINIONS_THAT_DIED_THIS_GAME": "1",
+        "CORPSES": "1",
+        "464": "0",
+        "1853": "2",
+        "4453": "0",
+        "DAMAGE_DEALT_TO_HERO_LAST_TURN": "0",
+        "1575": "0",
+        "NUM_CARDS_PLAYED_THIS_TURN": "3",
+        "430": "1",
+        "NUM_SPELLS_PLAYED_THIS_GAME": "2",
+        "COMBO_ACTIVE": "0",
+        "3242": "0",
+        "NUM_MINIONS_PLAYED_THIS_TURN": "2",
+        "2822": "1",
+        "CURRENT_EXCAVATE_TIER": "1",
+        "CORPSES_SPENT_THIS_GAME": "1"
+      }
+    },
+    {
+      "id": 4,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "4"
+      }
+    },
+    {
+      "id": 5,
+      "card_id": "TIME_051",
+      "name": "永恒龙士兵",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "5",
+        "ZONE_POSITION": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "5",
+        "479": "3",
+        "COST": "5",
+        "ATK": "3",
+        "HEALTH": "5",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "DRAGON",
+        "RARITY": "RARE",
+        "BATTLECRY": "1",
+        "478": "1",
+        "RUSH": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_SIGNATURE_QUALITY": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "5",
+        "4472": "3",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4548": "1",
+        "4997": "5",
+        "NUM_TURNS_IN_HAND": "10"
+      }
+    },
+    {
+      "id": 6,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "6"
+      }
+    },
+    {
+      "id": 7,
+      "card_id": "BE_204",
+      "name": "滑行者巨怪",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "7",
+        "ZONE_POSITION": "4",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "6",
+        "479": "6",
+        "COST": "6",
+        "ATK": "6",
+        "HEALTH": "7",
+        "TAUNT": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "COMMON",
+        "BATTLECRY": "1",
+        "478": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "7",
+        "4472": "6",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4578": "1",
+        "OLD_GOD_CTHUN_TOOLTIP": "1",
+        "4997": "7",
+        "NUM_TURNS_IN_HAND": "7",
+        "1570": "4"
+      }
+    },
+    {
+      "id": 8,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "8"
+      }
+    },
+    {
+      "id": 9,
+      "card_id": "WORK_016",
+      "name": "狱火订书器",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "9",
+        "CARDTYPE": "WEAPON",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "3",
+        "479": "3",
+        "COST": "3",
+        "ATK": "3",
+        "HEALTH": "3",
+        "TRIGGER_VISUAL": "1",
+        "CLASS": "DEMONHUNTER",
+        "FACTION": "NEUTRAL",
+        "RARITY": "COMMON",
+        "478": "1",
+        "1043": "0",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "MINI_SET": "1",
+        "3085": "3",
+        "4472": "3",
+        "4997": "3",
+        "NUM_TURNS_IN_HAND": "1",
+        "ZONE_POSITION": "0",
+        "1037": "1"
+      }
+    },
+    {
+      "id": 10,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "10"
+      }
+    },
+    {
+      "id": 11,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "11"
+      }
+    },
+    {
+      "id": 12,
+      "card_id": "VAC_430",
+      "name": "血帆征兵员",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "12",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "4",
+        "COST": "2",
+        "ATK": "4",
+        "HEALTH": "1",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "PIRATE",
+        "RARITY": "COMMON",
+        "BATTLECRY": "1",
+        "DISCOVER": "1",
+        "478": "1",
+        "1037": "0",
+        "1043": "1",
+        "1068": "0",
+        "USE_DISCOVER_VISUALS": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "4472": "4",
+        "4997": "1",
+        "NUM_TURNS_IN_HAND": "1",
+        "1570": "2",
+        "JUST_PLAYED": "0",
+        "3557": "5",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "NUM_TURNS_IN_PLAY": "1",
+        "1715": "82",
+        "DEFENDING": "0",
+        "2187": "0",
+        "PREDAMAGE": "0",
+        "1173": "0",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "82",
+        "DAMAGE": "0"
+      }
+    },
+    {
+      "id": 13,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "13"
+      }
+    },
+    {
+      "id": 14,
+      "card_id": "WW_405",
+      "name": "迅疾连射",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "14",
+        "ZONE_POSITION": "2",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "4",
+        "COST": "4",
+        "PREMIUM": "1",
+        "CLASS": "DEMONHUNTER",
+        "RARITY": "RARE",
+        "349": "1",
+        "478": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "SPELL_SCHOOL": "7",
+        "NUM_TURNS_IN_HAND": "10"
+      }
+    },
+    {
+      "id": 15,
+      "card_id": "TTN_714",
+      "name": "符文供能魔像",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "15",
+        "ZONE_POSITION": "5",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "4",
+        "479": "4",
+        "COST": "4",
+        "ATK": "4",
+        "HEALTH": "4",
+        "PREMIUM": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "RARE",
+        "BATTLECRY": "1",
+        "DISCOVER": "1",
+        "478": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "USE_DISCOVER_VISUALS": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "4",
+        "4472": "4",
+        "4997": "4",
+        "NUM_TURNS_IN_HAND": "3",
+        "1570": "8"
+      }
+    },
+    {
+      "id": 16,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "16"
+      }
+    },
+    {
+      "id": 17,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "17"
+      }
+    },
+    {
+      "id": 18,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "18"
+      }
+    },
+    {
+      "id": 19,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "19"
+      }
+    },
+    {
+      "id": 20,
+      "card_id": "TTN_715",
+      "name": "迷时始祖幼龙",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "20",
+        "ZONE_POSITION": "3",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "4",
+        "479": "4",
+        "COST": "4",
+        "ATK": "4",
+        "HEALTH": "5",
+        "PREMIUM": "1",
+        "TAUNT": "1",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "DRAGON",
+        "RARITY": "COMMON",
+        "478": "1",
+        "1037": "0",
+        "1043": "1",
+        "1068": "0",
+        "CASTS_WHEN_DRAWN": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "5",
+        "4472": "4",
+        "4997": "5",
+        "NUM_TURNS_IN_HAND": "8",
+        "JUST_PLAYED": "0",
+        "3557": "1",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "3614": "1",
+        "NUM_TURNS_IN_PLAY": "2"
+      }
+    },
+    {
+      "id": 21,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "21"
+      }
+    },
+    {
+      "id": 22,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "22"
+      }
+    },
+    {
+      "id": 23,
+      "card_id": "WW_423",
+      "name": "沙龙酒仙",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "23",
+        "ZONE_POSITION": "6",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "PREMIUM": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "COMMON",
+        "BATTLECRY": "1",
+        "478": "1",
+        "1037": "1",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "4472": "2",
+        "4997": "2",
+        "NUM_TURNS_IN_HAND": "1",
+        "1570": "10"
+      }
+    },
+    {
+      "id": 24,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "24"
+      }
+    },
+    {
+      "id": 25,
+      "card_id": "VAC_938",
+      "name": "粗暴的猢狲",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "25",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "3",
+        "479": "2",
+        "COST": "3",
+        "ATK": "2",
+        "HEALTH": "4",
+        "TRIGGER_VISUAL": "1",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "PIRATE",
+        "RARITY": "COMMON",
+        "478": "1",
+        "1043": "0",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "4",
+        "4472": "2",
+        "4997": "4",
+        "NUM_TURNS_IN_HAND": "1",
+        "ZONE_POSITION": "0",
+        "1037": "1"
+      }
+    },
+    {
+      "id": 26,
+      "card_id": "WW_406",
+      "name": "午夜啸狼",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "26",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "6",
+        "479": "6",
+        "COST": "6",
+        "ATK": "6",
+        "HEALTH": "6",
+        "PREMIUM": "1",
+        "CLASS": "DEMONHUNTER",
+        "CARDRACE": "BEAST",
+        "RARITY": "COMMON",
+        "478": "1",
+        "RUSH": "1",
+        "1043": "0",
+        "1068": "0",
+        "OUTCAST": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "6",
+        "4472": "6",
+        "4997": "6",
+        "NUM_TURNS_IN_HAND": "1",
+        "ZONE_POSITION": "0",
+        "1037": "1"
+      }
+    },
+    {
+      "id": 27,
+      "card_id": "CORE_ULD_723",
+      "name": "鱼人木乃伊",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "27",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "479": "1",
+        "COST": "1",
+        "ATK": "1",
+        "HEALTH": "1",
+        "PREMIUM": "1",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "MURLOC",
+        "RARITY": "COMMON",
+        "478": "1",
+        "858": "54730",
+        "1043": "1",
+        "1068": "0",
+        "REBORN": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "2534": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "4472": "1",
+        "4997": "1",
+        "NUM_TURNS_IN_HAND": "4",
+        "ZONE_POSITION": "1",
+        "JUST_PLAYED": "0",
+        "3557": "2",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "3621": "1",
+        "NUM_TURNS_IN_PLAY": "6",
+        "CARD_TARGET": "66",
+        "1715": "27",
+        "ATTACKING": "0",
+        "NUM_ATTACKS_THIS_TURN": "0",
+        "4163": "1"
+      }
+    },
+    {
+      "id": 28,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "28"
+      }
+    },
+    {
+      "id": 29,
+      "card_id": "TTN_731",
+      "name": "粗心的机械师",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "29",
+        "ZONE_POSITION": "2",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "3",
+        "479": "4",
+        "COST": "3",
+        "ATK": "4",
+        "HEALTH": "5",
+        "PREMIUM": "1",
+        "TRIGGER_VISUAL": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "COMMON",
+        "478": "1",
+        "1037": "0",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "5",
+        "4472": "4",
+        "4997": "5",
+        "NUM_TURNS_IN_HAND": "1",
+        "1570": "6",
+        "JUST_PLAYED": "0",
+        "3557": "6",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "NUM_TURNS_IN_PLAY": "4"
+      }
+    },
+    {
+      "id": 30,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "30"
+      }
+    },
+    {
+      "id": 31,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "31"
+      }
+    },
+    {
+      "id": 32,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "32"
+      }
+    },
+    {
+      "id": 33,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "33"
+      }
+    },
+    {
+      "id": 34,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "34",
+        "ZONE_POSITION": "2"
+      }
+    },
+    {
+      "id": 35,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "35",
+        "ZONE_POSITION": "5"
+      }
+    },
+    {
+      "id": 36,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "36"
+      }
+    },
+    {
+      "id": 37,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "37"
+      }
+    },
+    {
+      "id": 38,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "38"
+      }
+    },
+    {
+      "id": 39,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "39"
+      }
+    },
+    {
+      "id": 40,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "40"
+      }
+    },
+    {
+      "id": 41,
+      "card_id": "TTN_931",
+      "name": "威严的阿努比萨斯",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "41",
+        "ZONE_POSITION": "4",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "4",
+        "479": "7",
+        "COST": "4",
+        "ATK": "7",
+        "HEALTH": "7",
+        "PREMIUM": "1",
+        "TAUNT": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "COMMON",
+        "JUST_PLAYED": "0",
+        "NUM_TURNS_IN_HAND": "5",
+        "478": "2",
+        "1037": "0",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "1570": "3",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "7",
+        "3557": "4",
+        "4472": "7",
+        "4997": "7",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "3614": "1",
+        "CANT_ATTACK": "1",
+        "NUM_TURNS_IN_PLAY": "3"
+      }
+    },
+    {
+      "id": 42,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "42"
+      }
+    },
+    {
+      "id": 43,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "43",
+        "ZONE_POSITION": "3",
+        "FORGE_REVEALED": "0"
+      }
+    },
+    {
+      "id": 44,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "44"
+      }
+    },
+    {
+      "id": 45,
+      "card_id": "DEEP_017",
+      "name": "采矿事故",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "45",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "COST": "2",
+        "PREMIUM": "1",
+        "CLASS": "DEATHKNIGHT",
+        "RARITY": "COMMON",
+        "JUST_PLAYED": "1",
+        "NUM_TURNS_IN_HAND": "5",
+        "MULTIPLE_CLASSES": "17",
+        "478": "2",
+        "1037": "0",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "MINI_SET": "1",
+        "3557": "3"
+      }
+    },
+    {
+      "id": 46,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "46"
+      }
+    },
+    {
+      "id": 47,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "47"
+      }
+    },
+    {
+      "id": 48,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "48"
+      }
+    },
+    {
+      "id": 49,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "49"
+      }
+    },
+    {
+      "id": 50,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "50",
+        "ZONE_POSITION": "0"
+      }
+    },
+    {
+      "id": 51,
+      "card_id": "WW_001",
+      "name": "狗头人矿工",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "51",
+        "ZONE_POSITION": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "1",
+        "COST": "2",
+        "ATK": "1",
+        "HEALTH": "1",
+        "PREMIUM": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "COMMON",
+        "BATTLECRY": "1",
+        "JUST_PLAYED": "0",
+        "NUM_TURNS_IN_HAND": "9",
+        "478": "2",
+        "1043": "1",
+        "1068": "0",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_SIGNATURE_QUALITY": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "EXCAVATE": "1",
+        "3557": "1",
+        "4472": "1",
+        "4997": "1",
+        "1196": "0",
+        "EXHAUSTED": "1",
+        "NUM_TURNS_IN_PLAY": "1"
+      }
+    },
+    {
+      "id": 52,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "52"
+      }
+    },
+    {
+      "id": 53,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "53",
+        "ZONE_POSITION": "1"
+      }
+    },
+    {
+      "id": 54,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "54"
+      }
+    },
+    {
+      "id": 55,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "55"
+      }
+    },
+    {
+      "id": 56,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "56"
+      }
+    },
+    {
+      "id": 57,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "57"
+      }
+    },
+    {
+      "id": 58,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "58"
+      }
+    },
+    {
+      "id": 59,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "59",
+        "ZONE_POSITION": "4"
+      }
+    },
+    {
+      "id": 60,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "60"
+      }
+    },
+    {
+      "id": 61,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "61"
+      }
+    },
+    {
+      "id": 62,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "62",
+        "ZONE_POSITION": "0"
+      }
+    },
+    {
+      "id": 63,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "DECK",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "63"
+      }
+    },
+    {
+      "id": 64,
+      "card_id": "HERO_10u",
+      "name": "乐师阿兰娜",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "HERO",
+        "HEALTH": "30",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "64",
+        "CLASS": "DEMONHUNTER",
+        "RARITY": "FREE",
+        "HERO_POWER": "66907",
+        "SPAWN_TIME_COUNT": "1",
+        "EMOTECHARACTER": "36",
+        "HAS_ACTIVATE_POWER": "1",
+        "EMOTECLASS": "10",
+        "3085": "30",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "10",
+        "TAG_ONE_TURN_EFFECT": "0",
+        "479": "0",
+        "ATK": "0",
+        "4741": "3",
+        "LAST_AFFECTED_BY": "88",
+        "CARD_TARGET": "66",
+        "1715": "88",
+        "ATTACKING": "0",
+        "NUM_ATTACKS_THIS_TURN": "0",
+        "4163": "1",
+        "EXHAUSTED": "0",
+        "DEFENDING": "0",
+        "2187": "0",
+        "PREDAMAGE": "0",
+        "1173": "0",
+        "DAMAGE": "2"
+      }
+    },
+    {
+      "id": 65,
+      "card_id": "HERO_10cbp",
+      "name": "恶魔之爪",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "HERO_POWER",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "COST": "1",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "65",
+        "CLASS": "DEMONHUNTER",
+        "CREATOR": "64",
+        "1037": "1",
+        "1086": "66910",
+        "CREATOR_DBID": "89939",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "10",
+        "HEROPOWER_ACTIVATIONS_THIS_TURN": "0",
+        "EXHAUSTED": "0"
+      }
+    },
+    {
+      "id": 66,
+      "card_id": "HERO_11j",
+      "name": "破海者因葛",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "HERO",
+        "HEALTH": "30",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "66",
+        "CLASS": "DEATHKNIGHT",
+        "FACTION": "NEUTRAL",
+        "RARITY": "FREE",
+        "HERO_POWER": "99218",
+        "HIDE_WATERMARK": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "EMOTECHARACTER": "90",
+        "HAS_ACTIVATE_POWER": "1",
+        "EMOTECLASS": "11",
+        "3085": "30",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "10",
+        "1715": "27",
+        "DEFENDING": "0",
+        "2187": "0",
+        "PREDAMAGE": "0",
+        "1173": "0",
+        "4741": "2",
+        "LAST_AFFECTED_BY": "27",
+        "DAMAGE": "2"
+      }
+    },
+    {
+      "id": 67,
+      "card_id": "HERO_11cbp",
+      "name": "食尸鬼冲锋",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "HERO_POWER",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "COST": "2",
+        "ZONE": "PLAY",
+        "ENTITY_ID": "67",
+        "CLASS": "DEATHKNIGHT",
+        "FACTION": "NEUTRAL",
+        "RARITY": "FREE",
+        "CREATOR": "66",
+        "1037": "2",
+        "1086": "99219",
+        "CREATOR_DBID": "103763",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_PLAY": "10",
+        "HEROPOWER_ACTIVATIONS_THIS_TURN": "0",
+        "EXHAUSTED": "0"
+      }
+    },
+    {
+      "id": 68,
+      "card_id": "VAC_COIN1",
+      "name": "幸运币",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "SPELL",
+        "ZONE": "GRAVEYARD",
+        "ENTITY_ID": "68",
+        "CLASS": "NEUTRAL",
+        "ZONE_POSITION": "0",
+        "NUM_TURNS_IN_HAND": "2",
+        "CREATOR": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "COIN_CARD": "1",
+        "4901": "0",
+        "JUST_PLAYED": "1",
+        "3557": "5",
+        "1068": "0",
+        "COST": "0"
+      }
+    },
+    {
+      "id": 79,
+      "card_id": "VAC_924",
+      "name": "武器寄存员",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "6",
+        "479": "6",
+        "COST": "6",
+        "ATK": "6",
+        "HEALTH": "4",
+        "ZONE": "GRAVEYARD",
+        "ENTITY_ID": "79",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "PIRATE",
+        "RARITY": "COMMON",
+        "BATTLECRY": "1",
+        "CREATOR": "12",
+        "1037": "1",
+        "CREATOR_DBID": "107799",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "4",
+        "4901": "0",
+        "WAS_DISCOVER_OPTION": "1",
+        "ZONE_POSITION": "0",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "12",
+        "1068": "0"
+      }
+    },
+    {
+      "id": 80,
+      "card_id": "VAC_447",
+      "name": "恐惧的逃亡者",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "6",
+        "479": "6",
+        "COST": "6",
+        "ATK": "6",
+        "HEALTH": "6",
+        "ZONE": "HAND",
+        "ENTITY_ID": "80",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "PIRATE",
+        "RARITY": "EPIC",
+        "CREATOR": "12",
+        "1037": "1",
+        "CREATOR_DBID": "107799",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "6",
+        "4901": "0",
+        "WAS_DISCOVER_OPTION": "1",
+        "ZONE_POSITION": "3",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "12",
+        "1068": "0",
+        "NUM_TURNS_IN_HAND": "9",
+        "DISPLAYED_CREATOR": "12",
+        "4472": "6",
+        "4997": "6",
+        "POWERED_UP": "1"
+      }
+    },
+    {
+      "id": 81,
+      "card_id": "CS3_022",
+      "name": "雾帆劫掠者",
+      "tags": {
+        "CONTROLLER": "1",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "2",
+        "ZONE": "GRAVEYARD",
+        "ENTITY_ID": "81",
+        "CLASS": "NEUTRAL",
+        "CARDRACE": "PIRATE",
+        "RARITY": "RARE",
+        "BATTLECRY": "1",
+        "CREATOR": "12",
+        "1037": "1",
+        "CREATOR_DBID": "107799",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "4901": "0",
+        "WAS_DISCOVER_OPTION": "1",
+        "ZONE_POSITION": "0",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "12",
+        "1068": "0"
+      }
+    },
+    {
+      "id": 82,
+      "card_id": "HERO_11bpt",
+      "name": "脆弱的食尸鬼",
+      "tags": {
+        "CONTROLLER": "2",
+        "CARDTYPE": "MINION",
+        "1196": "0",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "479": "1",
+        "COST": "1",
+        "ATK": "1",
+        "HEALTH": "1",
+        "ZONE": "GRAVEYARD",
+        "ENTITY_ID": "82",
+        "CHARGE": "1",
+        "CLASS": "DEATHKNIGHT",
+        "CARDRACE": "UNDEAD",
+        "RARITY": "FREE",
+        "ZONE_POSITION": "0",
+        "CREATOR": "67",
+        "333": "1",
+        "1037": "0",
+        "1254": "0",
+        "CREATOR_DBID": "99218",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "4901": "0",
+        "CARD_TARGET": "12",
+        "1715": "82",
+        "ATTACKING": "0",
+        "NUM_ATTACKS_THIS_TURN": "1",
+        "4163": "1",
+        "EXHAUSTED": "0",
+        "2187": "0",
+        "PREDAMAGE": "0",
+        "1173": "0",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "12",
+        "DAMAGE": "0",
+        "1068": "0"
+      }
+    },
+    {
+      "id": 84,
+      "card_id": "CS2_017o",
+      "name": "额外攻击力",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "1",
+        "ENTITY_ID": "84",
+        "CARDTYPE": "ENCHANTMENT",
+        "TAG_SCRIPT_DATA_NUM_1": "1",
+        "ATTACHED": "64",
+        "CLASS": "DRUID",
+        "CREATOR": "65",
+        "TAG_ONE_TURN_EFFECT": "1",
+        "1037": "1",
+        "1068": "0",
+        "CREATOR_DBID": "66907",
+        "SPAWN_TIME_COUNT": "1",
+        "4901": "0",
+        "ZONE_POSITION": "0",
+        "2747": "84",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "84",
+        "1234": "64"
+      }
+    },
+    {
+      "id": 86,
+      "card_id": "CS2_101t5",
+      "name": "白银之手新兵",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "86",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "479": "1",
+        "COST": "1",
+        "ATK": "1",
+        "HEALTH": "1",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "45",
+        "CLASS": "PALADIN",
+        "RARITY": "FREE",
+        "DEATHRATTLE": "1",
+        "CREATOR": "45",
+        "1037": "2",
+        "1068": "0",
+        "1254": "45",
+        "CREATOR_DBID": "102418",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "3444": "1",
+        "4741": "1",
+        "4901": "0",
+        "ZONE_POSITION": "2",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "NUM_TURNS_IN_PLAY": "5",
+        "CARD_TARGET": "64",
+        "1715": "86",
+        "ATTACKING": "0",
+        "NUM_ATTACKS_THIS_TURN": "0",
+        "4163": "1"
+      }
+    },
+    {
+      "id": 87,
+      "card_id": "DEEP_017e",
+      "name": "悲惨命运",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "87",
+        "CARDTYPE": "ENCHANTMENT",
+        "PREMIUM": "1",
+        "ATTACHED": "86",
+        "CLASS": "NEUTRAL",
+        "CREATOR": "45",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "102418",
+        "SPAWN_TIME_COUNT": "1",
+        "4901": "0"
+      }
+    },
+    {
+      "id": 88,
+      "card_id": "CS2_101t2",
+      "name": "白银之手新兵",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "88",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "479": "1",
+        "COST": "1",
+        "ATK": "1",
+        "HEALTH": "1",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "45",
+        "CLASS": "PALADIN",
+        "RARITY": "FREE",
+        "DEATHRATTLE": "1",
+        "CREATOR": "45",
+        "1037": "2",
+        "1068": "0",
+        "1254": "45",
+        "CREATOR_DBID": "102418",
+        "SPAWN_TIME_COUNT": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "1",
+        "3444": "1",
+        "4741": "1",
+        "4901": "0",
+        "ZONE_POSITION": "3",
+        "1196": "0",
+        "EXHAUSTED": "0",
+        "NUM_TURNS_IN_PLAY": "5",
+        "CARD_TARGET": "64",
+        "1715": "88",
+        "ATTACKING": "0",
+        "NUM_ATTACKS_THIS_TURN": "0",
+        "4163": "1"
+      }
+    },
+    {
+      "id": 89,
+      "card_id": "DEEP_017e",
+      "name": "悲惨命运",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "89",
+        "CARDTYPE": "ENCHANTMENT",
+        "PREMIUM": "1",
+        "ATTACHED": "88",
+        "CLASS": "NEUTRAL",
+        "CREATOR": "45",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "102418",
+        "SPAWN_TIME_COUNT": "1",
+        "4901": "0"
+      }
+    },
+    {
+      "id": 96,
+      "card_id": "WW_001t3",
+      "name": "愚人艾泽里特",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "96",
+        "ZONE_POSITION": "0",
+        "DISPLAYED_CREATOR": "51",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "1",
+        "COST": "1",
+        "PREMIUM": "1",
+        "CLASS": "NEUTRAL",
+        "RARITY": "COMMON",
+        "JUST_PLAYED": "1",
+        "NUM_TURNS_IN_HAND": "1",
+        "CREATOR": "51",
+        "DISCOVER": "1",
+        "1037": "0",
+        "1068": "0",
+        "CREATOR_DBID": "98762",
+        "USE_DISCOVER_VISUALS": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "2823": "1",
+        "3557": "6",
+        "4901": "0"
+      }
+    },
+    {
+      "id": 98,
+      "card_id": "RLK_511",
+      "name": "寒冬先锋",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "98",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "479": "3",
+        "COST": "2",
+        "ATK": "3",
+        "HEALTH": "2",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "96",
+        "CLASS": "DEATHKNIGHT",
+        "CARDRACE": "UNDEAD",
+        "RARITY": "COMMON",
+        "DEATHRATTLE": "1",
+        "CREATOR": "96",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "98740",
+        "SPAWN_TIME_COUNT": "1",
+        "COST_FROST": "1",
+        "WAS_DISCOVER_OPTION": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4741": "1",
+        "4901": "0"
+      }
+    },
+    {
+      "id": 99,
+      "card_id": "TTN_744",
+      "name": "严寒冰封",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "99",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "SPELL",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "2",
+        "COST": "2",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "96",
+        "CLASS": "DEATHKNIGHT",
+        "FACTION": "NEUTRAL",
+        "RARITY": "RARE",
+        "CREATOR": "96",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "98740",
+        "SPAWN_TIME_COUNT": "1",
+        "SPELL_SCHOOL": "3",
+        "COST_FROST": "1",
+        "WAS_DISCOVER_OPTION": "1",
+        "4741": "1",
+        "4901": "0"
+      }
+    },
+    {
+      "id": 100,
+      "card_id": "CORE_RLK_066",
+      "name": "鲜血魔术师",
+      "tags": {
+        "ZONE": "PLAY",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "100",
+        "ZONE_POSITION": "5",
+        "DISPLAYED_CREATOR": "96",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "0",
+        "479": "2",
+        "COST": "2",
+        "ATK": "2",
+        "HEALTH": "3",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "96",
+        "CLASS": "DEATHKNIGHT",
+        "RARITY": "RARE",
+        "BATTLECRY": "1",
+        "JUST_PLAYED": "0",
+        "NUM_TURNS_IN_HAND": "1",
+        "CREATOR": "96",
+        "POWERED_UP": "0",
+        "858": "78356",
+        "1037": "0",
+        "1068": "0",
+        "CREATOR_DBID": "98740",
+        "USE_DISCOVER_VISUALS": "1",
+        "SPAWN_TIME_COUNT": "1",
+        "COST_BLOOD": "1",
+        "2485": "0",
+        "WAS_DISCOVER_OPTION": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "3",
+        "3557": "6",
+        "3669": "0",
+        "3908": "0",
+        "CORPSE_SPENDER": "1",
+        "THO_DEFEATED_ALLY": "0",
+        "4472": "2",
+        "CRAFTABLE_OUTPUT_POWER": "1",
+        "4578": "1",
+        "4741": "2",
+        "4901": "0",
+        "4904": "0",
+        "4997": "3",
+        "1196": "0",
+        "EXHAUSTED": "1",
+        "NUM_TURNS_IN_PLAY": "1"
+      }
+    },
+    {
+      "id": 101,
+      "card_id": "WW_001t14e",
+      "name": "艾泽里特光芒",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "101",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "ENCHANTMENT",
+        "PREMIUM": "1",
+        "ATTACHED": "100",
+        "CLASS": "NEUTRAL",
+        "CREATOR": "96",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "98740",
+        "SPAWN_TIME_COUNT": "1",
+        "4901": "0",
+        "2747": "101",
+        "4741": "1",
+        "LAST_AFFECTED_BY": "101",
+        "1234": "100"
+      }
+    },
+    {
+      "id": 103,
+      "card_id": "RLK_067",
+      "name": "堕落的灰烬使者",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "103",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "WEAPON",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "6",
+        "479": "5",
+        "COST": "6",
+        "ATK": "5",
+        "HEALTH": "2",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "100",
+        "CLASS": "DEATHKNIGHT",
+        "RARITY": "COMMON",
+        "CREATOR": "100",
+        "LIFESTEAL": "1",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "111320",
+        "SPAWN_TIME_COUNT": "1",
+        "COST_BLOOD": "2",
+        "WAS_DISCOVER_OPTION": "1",
+        "3085": "2",
+        "4741": "1",
+        "4901": "0"
+      }
+    },
+    {
+      "id": 104,
+      "card_id": "",
+      "name": "",
+      "tags": {
+        "ZONE": "HAND",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "104",
+        "ZONE_POSITION": "6",
+        "DISPLAYED_CREATOR": "100"
+      }
+    },
+    {
+      "id": 105,
+      "card_id": "CORE_ETC_523",
+      "name": "死亡金属骑士",
+      "tags": {
+        "ZONE": "GRAVEYARD",
+        "CONTROLLER": "2",
+        "ENTITY_ID": "105",
+        "ZONE_POSITION": "0",
+        "CARDTYPE": "MINION",
+        "TAG_LAST_KNOWN_COST_IN_HAND": "3",
+        "479": "3",
+        "COST": "3",
+        "ATK": "3",
+        "HEALTH": "4",
+        "PREMIUM": "1",
+        "LAST_AFFECTED_BY": "100",
+        "TAUNT": "1",
+        "CLASS": "DEATHKNIGHT",
+        "CARDRACE": "UNDEAD",
+        "RARITY": "RARE",
+        "CREATOR": "100",
+        "1037": "2",
+        "1068": "0",
+        "CREATOR_DBID": "111320",
+        "SPAWN_TIME_COUNT": "1",
+        "COST_BLOOD": "2",
+        "WAS_DISCOVER_OPTION": "1",
+        "HAS_ACTIVATE_POWER": "1",
+        "3085": "4",
+        "4741": "1",
+        "4901": "0"
+      }
+    }
+  ],
+  "options": [
+    {
+      "index": 0,
+      "kind": "END_TURN",
+      "entity_id": 0,
+      "error": "INVALID",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 1,
+      "kind": "POWER",
+      "entity_id": 5,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 2,
+      "kind": "POWER",
+      "entity_id": 14,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 3,
+      "kind": "POWER",
+      "entity_id": 15,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 4,
+      "kind": "POWER",
+      "entity_id": 23,
+      "error": "NONE",
+      "targets": [
+        27,
+        29,
+        20
+      ],
+      "has_targets": true,
+      "subs": []
+    },
+    {
+      "index": 5,
+      "kind": "POWER",
+      "entity_id": 65,
+      "error": "NONE",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 6,
+      "kind": "POWER",
+      "entity_id": 27,
+      "error": "NONE",
+      "targets": [
+        41
+      ],
+      "has_targets": true,
+      "subs": []
+    },
+    {
+      "index": 7,
+      "kind": "POWER",
+      "entity_id": 29,
+      "error": "NONE",
+      "targets": [
+        41
+      ],
+      "has_targets": true,
+      "subs": []
+    },
+    {
+      "index": 8,
+      "kind": "POWER",
+      "entity_id": 20,
+      "error": "NONE",
+      "targets": [
+        41
+      ],
+      "has_targets": true,
+      "subs": []
+    },
+    {
+      "index": 9,
+      "kind": "POWER",
+      "entity_id": 80,
+      "error": "REQ_ENOUGH_MANA",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 10,
+      "kind": "POWER",
+      "entity_id": 7,
+      "error": "REQ_ENOUGH_MANA",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 11,
+      "kind": "POWER",
+      "entity_id": 64,
+      "error": "REQ_ATTACK_GREATER_THAN_0",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 12,
+      "kind": "POWER",
+      "entity_id": 66,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 13,
+      "kind": "POWER",
+      "entity_id": 67,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 14,
+      "kind": "POWER",
+      "entity_id": 86,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 15,
+      "kind": "POWER",
+      "entity_id": 88,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 16,
+      "kind": "POWER",
+      "entity_id": 41,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 17,
+      "kind": "POWER",
+      "entity_id": 51,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    },
+    {
+      "index": 18,
+      "kind": "POWER",
+      "entity_id": 100,
+      "error": "REQ_YOUR_TURN",
+      "targets": [],
+      "has_targets": false,
+      "subs": []
+    }
+  ],
+  "options_id": 28,
+  "options_version": 13,
+  "options_valid": true,
+  "cards": [
+    {
+      "artist": "Ian Ameling",
+      "attack": 6,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 6,
+      "dbfId": 128215,
+      "flavor": "二十名石巨人被派往击杀深渊滑行者索苟斯。克洛恩是其中最强大的一位，也是唯一",
+      "health": 7,
+      "id": "BE_204",
+      "mechanics": [
+        "BATTLECRY",
+        "TAUNT"
+      ],
+      "name": "滑行者巨怪",
+      "rarity": "COMMON",
+      "set": "BE",
+      "text": "<b>嘲讽</b>。<b>战吼：</b>&选择并触发一项克苏恩的技能。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Konstantin Porubov",
+      "attack": 3,
+      "cardClass": "DEATHKNIGHT",
+      "collectible": true,
+      "cost": 3,
+      "dbfId": 117395,
+      "flavor": "他更喜欢死板的录播，不喜欢鲜活的现场。",
+      "health": 4,
+      "howToEarn": "与死亡骑士职业一同解锁。",
+      "howToEarnGolden": "使用死亡骑士赢得100场对战后解锁。",
+      "id": "CORE_ETC_523",
+      "mechanics": [
+        "TAUNT"
+      ],
+      "name": "死亡金属骑士",
+      "race": "UNDEAD",
+      "races": [
+        "UNDEAD"
+      ],
+      "rarity": "RARE",
+      "runeCost": {
+        "blood": 2,
+        "frost": 0,
+        "unholy": 0
+      },
+      "set": "CORE",
+      "text": "<b>嘲讽</b>。在本回合中，如果你的英雄受到治疗，本牌改为消耗生命值而非法力值。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Dez Bencosme",
+      "attack": 2,
+      "cardClass": "DEATHKNIGHT",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 111320,
+      "flavor": "就让她来帮你！重塑！形体！",
+      "health": 3,
+      "howToEarn": "与死亡骑士职业一同解锁。",
+      "howToEarnGolden": "使用死亡骑士赢得100场对战后解锁。",
+      "id": "CORE_RLK_066",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "鲜血魔术师",
+      "rarity": "RARE",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "runeCost": {
+        "blood": 1,
+        "frost": 0,
+        "unholy": 0
+      },
+      "set": "CORE",
+      "text": "<b>战吼：</b>消耗一份<b>残骸</b>，&<b>发现</b>一张鲜血符文牌。~GAMEPLAY ASPROXY CORE RLK 066",
+      "type": "MINION"
+    },
+    {
+      "artist": "Matt Dixon",
+      "attack": 1,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 1,
+      "dbfId": 102228,
+      "flavor": "与其他木乃伊不同，人们把他和米饭、黄瓜条卷在了一起，还刷了一点酱油。",
+      "health": 1,
+      "howToEarn": "完成教学后解锁。",
+      "howToEarnGolden": "总计赢得500场对战后解锁。",
+      "id": "CORE_ULD_723",
+      "mechanics": [
+        "REBORN"
+      ],
+      "name": "鱼人木乃伊",
+      "race": "MURLOC",
+      "races": [
+        "UNDEAD",
+        "MURLOC"
+      ],
+      "rarity": "COMMON",
+      "set": "CORE",
+      "text": "<b>复生</b>",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "DRUID",
+      "dbfId": 1668,
+      "id": "CS2_017o",
+      "mechanics": [
+        "TAG_ONE_TURN_EFFECT"
+      ],
+      "name": "额外攻击力",
+      "set": "LEGACY",
+      "text": "在本回合中，你的英雄拥有额外攻击力。",
+      "type": "ENCHANTMENT"
+    },
+    {
+      "artist": "Anton Zemskov",
+      "attack": 1,
+      "cardClass": "PALADIN",
+      "cost": 1,
+      "dbfId": 105917,
+      "health": 1,
+      "id": "CS2_101t2",
+      "name": "白银之手新兵",
+      "rarity": "FREE",
+      "set": "LEGACY",
+      "type": "MINION"
+    },
+    {
+      "artist": "Anton Zemskov",
+      "attack": 1,
+      "cardClass": "PALADIN",
+      "cost": 1,
+      "dbfId": 105920,
+      "health": 1,
+      "id": "CS2_101t5",
+      "name": "白银之手新兵",
+      "rarity": "FREE",
+      "set": "LEGACY",
+      "type": "MINION"
+    },
+    {
+      "artist": "David Kegg",
+      "attack": 2,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 66854,
+      "flavor": "穿搭廉价，省下的钱都用在了武器上。",
+      "health": 2,
+      "howToEarn": "完成教学后解锁。",
+      "howToEarnGolden": "总计赢得1000场对战后解锁。",
+      "id": "CS3_022",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "雾帆劫掠者",
+      "race": "PIRATE",
+      "races": [
+        "PIRATE"
+      ],
+      "rarity": "RARE",
+      "set": "CORE",
+      "targetingArrowText": "造成2点伤害。",
+      "text": "<b>战吼：</b>如果你装备着武器，造成2点伤害。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Angelica Alieva",
+      "cardClass": "DEATHKNIGHT",
+      "classes": [
+        "DEATHKNIGHT",
+        "PALADIN"
+      ],
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 102418,
+      "flavor": "他们一定会没逝的。",
+      "id": "DEEP_017",
+      "isMiniSet": true,
+      "name": "采矿事故",
+      "rarity": "COMMON",
+      "referencedTags": [
+        "DEATHRATTLE"
+      ],
+      "set": "WILD_WEST",
+      "text": "召唤两个{0}并具有“<b>亡语：</b>召唤一个1/1的脆弱的食尸鬼”的白银之手新兵。",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "dbfId": 102420,
+      "id": "DEEP_017e",
+      "name": "悲惨命运",
+      "set": "WILD_WEST",
+      "text": "<b>亡语：</b>召唤一个1/1并具有<b>冲锋</b>且会在回合结束时死亡的食尸鬼。",
+      "type": "ENCHANTMENT"
+    },
+    {
+      "cardClass": "DEMONHUNTER",
+      "cost": 1,
+      "dbfId": 66907,
+      "id": "HERO_10cbp",
+      "name": "恶魔之爪",
+      "set": "HERO_SKINS",
+      "text": "<b>英雄技能</b>\n在本回合中+$a1\n攻击力。",
+      "type": "HERO_POWER"
+    },
+    {
+      "artist": "BOSi Studio",
+      "cardClass": "DEMONHUNTER",
+      "collectible": true,
+      "dbfId": 89939,
+      "health": 30,
+      "heroPowerDbfId": 66907,
+      "id": "HERO_10u",
+      "name": "乐师阿兰娜",
+      "rarity": "FREE",
+      "set": "HERO_SKINS",
+      "type": "HERO"
+    },
+    {
+      "artist": "Vlad Botos",
+      "attack": 1,
+      "cardClass": "DEATHKNIGHT",
+      "cost": 1,
+      "dbfId": 78164,
+      "health": 1,
+      "id": "HERO_11bpt",
+      "mechanics": [
+        "CHARGE"
+      ],
+      "name": "脆弱的食尸鬼",
+      "race": "UNDEAD",
+      "races": [
+        "UNDEAD"
+      ],
+      "rarity": "FREE",
+      "set": "BASIC",
+      "text": "<b>冲锋</b>。在你的回合结束时死亡。",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "DEATHKNIGHT",
+      "cost": 2,
+      "dbfId": 99218,
+      "id": "HERO_11cbp",
+      "name": "食尸鬼冲锋",
+      "rarity": "FREE",
+      "referencedTags": [
+        "CHARGE"
+      ],
+      "set": "HERO_SKINS",
+      "text": "<b>英雄技能</b>\n召唤一个1/1并具有<b>冲锋</b>的食尸鬼。它会在回合结束时死亡。",
+      "type": "HERO_POWER"
+    },
+    {
+      "artist": "Guilherme Freitas",
+      "cardClass": "DEATHKNIGHT",
+      "collectible": true,
+      "dbfId": 103763,
+      "health": 30,
+      "heroPowerDbfId": 99218,
+      "id": "HERO_11j",
+      "name": "破海者因葛",
+      "rarity": "FREE",
+      "set": "HERO_SKINS",
+      "type": "HERO"
+    },
+    {
+      "artist": "James Ryman",
+      "attack": 5,
+      "cardClass": "DEATHKNIGHT",
+      "collectible": true,
+      "cost": 6,
+      "dbfId": 78357,
+      "durability": 0,
+      "flavor": "信仰死亡吧！",
+      "health": 2,
+      "howToEarn": "与死亡骑士职业一同解锁。",
+      "howToEarnGolden": "使用死亡骑士赢得50场对战后解锁。",
+      "id": "RLK_067",
+      "mechanics": [
+        "LIFESTEAL"
+      ],
+      "name": "堕落的灰烬使者",
+      "rarity": "COMMON",
+      "runeCost": {
+        "blood": 2,
+        "frost": 0,
+        "unholy": 0
+      },
+      "set": "CORE",
+      "text": "<b>吸血</b>",
+      "type": "WEAPON"
+    },
+    {
+      "artist": "Angelina Chernyak",
+      "attack": 3,
+      "cardClass": "DEATHKNIGHT",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 81972,
+      "flavor": "寒冬：它先请。",
+      "health": 2,
+      "howToEarn": "与死亡骑士职业一同解锁。",
+      "howToEarnGolden": "使用死亡骑士赢得50场对战后解锁。",
+      "id": "RLK_511",
+      "mechanics": [
+        "DEATHRATTLE"
+      ],
+      "name": "寒冬先锋",
+      "race": "UNDEAD",
+      "races": [
+        "UNDEAD"
+      ],
+      "rarity": "COMMON",
+      "runeCost": {
+        "blood": 0,
+        "frost": 1,
+        "unholy": 0
+      },
+      "set": "CORE",
+      "text": "<b>亡语：</b>&抽一张冰霜法术牌。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Zoltan Boros",
+      "attack": 3,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 5,
+      "dbfId": 120949,
+      "flavor": "龙族士兵接受了一个世纪的永恒化后，这是他的身体发生的变化。",
+      "health": 5,
+      "id": "TIME_051",
+      "mechanics": [
+        "BATTLECRY",
+        "RUSH"
+      ],
+      "name": "永恒龙士兵",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "rarity": "RARE",
+      "set": "TIME_TRAVEL",
+      "text": "<b>突袭</b>。<b>战吼：</b>&本随从的攻击力翻倍。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Alex Stone",
+      "attack": 4,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 4,
+      "dbfId": 97574,
+      "flavor": "唔，符文能量快见底了。最好找个符务区。",
+      "health": 4,
+      "howToEarnGolden": "可以在<i>泰坦诸神</i>奖励路线中获得该奖励。",
+      "id": "TTN_714",
+      "mechanics": [
+        "BATTLECRY",
+        "DISCOVER"
+      ],
+      "name": "符文供能魔像",
+      "rarity": "RARE",
+      "set": "TITANS",
+      "text": "<b>战吼：</b><b>发现</b>一张任意职业的武器牌。",
+      "type": "MINION"
+    },
+    {
+      "artist": "L. Lullabi & K. Turovec",
+      "attack": 4,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 4,
+      "dbfId": 97575,
+      "flavor": "“迟到”的个性说法。",
+      "health": 5,
+      "howToEarnGolden": "可以在<i>泰坦诸神</i>奖励路线中获得该奖励。",
+      "id": "TTN_715",
+      "mechanics": [
+        "TAUNT"
+      ],
+      "name": "迷时始祖幼龙",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "rarity": "COMMON",
+      "set": "TITANS",
+      "text": "<b>嘲讽</b>\n当你抽到该牌时，随机将一张龙牌置入你的手牌。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Ramzy Kamen",
+      "attack": 4,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 3,
+      "dbfId": 98019,
+      "flavor": "飞低点，傻孩子们！",
+      "health": 5,
+      "id": "TTN_731",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "粗心的机械师",
+      "rarity": "COMMON",
+      "set": "TITANS",
+      "text": "在一回合中，在你抽第二张牌后，消灭本随从。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Ursula Dorada",
+      "cardClass": "DEATHKNIGHT",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 98427,
+      "flavor": "等到春天就能分出胜负了。",
+      "id": "TTN_744",
+      "name": "严寒冰封",
+      "rarity": "RARE",
+      "runeCost": {
+        "blood": 0,
+        "frost": 1,
+        "unholy": 0
+      },
+      "set": "TITANS",
+      "spellSchool": "FROST",
+      "text": "双方玩家各抽两张牌。你的对手下回合不能使用抽到的这些牌。",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Brian Despain",
+      "attack": 7,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 4,
+      "dbfId": 98029,
+      "flavor": "他就那么戳在那……太可怕了！",
+      "health": 7,
+      "id": "TTN_931",
+      "mechanics": [
+        "CANT_ATTACK",
+        "TAUNT"
+      ],
+      "name": "威严的阿努比萨斯",
+      "rarity": "COMMON",
+      "set": "TITANS",
+      "text": "<b>嘲讽</b>\n无法攻击。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Zoltan Boros",
+      "attack": 4,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 107799,
+      "flavor": "接受征召吧！守法公民等你来……抢！",
+      "health": 1,
+      "id": "VAC_430",
+      "mechanics": [
+        "BATTLECRY",
+        "DISCOVER"
+      ],
+      "name": "血帆征兵员",
+      "race": "PIRATE",
+      "races": [
+        "PIRATE"
+      ],
+      "rarity": "COMMON",
+      "set": "ISLAND_VACATION",
+      "text": "<b>战吼：</b>\n<b>发现</b>一张海盗牌。",
+      "type": "MINION"
+    },
+    {
+      "artist": "James Ryman",
+      "attack": 6,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 6,
+      "dbfId": 108612,
+      "flavor": "“我……我要出去遛遛我的……呃，鱼。”",
+      "health": 6,
+      "id": "VAC_447",
+      "name": "恐惧的逃亡者",
+      "race": "PIRATE",
+      "races": [
+        "PIRATE"
+      ],
+      "rarity": "EPIC",
+      "referencedTags": [
+        "CHARGE"
+      ],
+      "set": "ISLAND_VACATION",
+      "text": "如果本随从不在\n你的套牌中，则拥有<b>冲锋</b>。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Jakub Kasper",
+      "attack": 6,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 6,
+      "dbfId": 106580,
+      "flavor": "酒店规定，顾客必须把武器留在前台。但还有一条好消息！你可以在后台购买武器！",
+      "health": 4,
+      "id": "VAC_924",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "武器寄存员",
+      "race": "PIRATE",
+      "races": [
+        "PIRATE"
+      ],
+      "rarity": "COMMON",
+      "set": "ISLAND_VACATION",
+      "text": "<b>战吼：</b>\n如果你控制着其他海盗，随机从你的牌库中装备一把武器。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Ivan Fomin",
+      "attack": 2,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 3,
+      "dbfId": 107181,
+      "flavor": "没时间陪你猢闹！",
+      "health": 4,
+      "id": "VAC_938",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "粗暴的猢狲",
+      "race": "PIRATE",
+      "races": [
+        "PIRATE"
+      ],
+      "rarity": "COMMON",
+      "set": "ISLAND_VACATION",
+      "text": "每当其他友方海盗攻击时，使其获得+1/+1。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Tanamaes Leejierasaes",
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 114503,
+      "flavor": "一点点法力，帮助你渡过危机！\n购买<i>胜地历险记</i>炉石通行证后开放解锁。",
+      "id": "VAC_COIN1",
+      "name": "幸运币",
+      "set": "ISLAND_VACATION",
+      "text": "在本回合中，获得一个\n法力水晶。",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Studio Hive",
+      "attack": 3,
+      "cardClass": "DEMONHUNTER",
+      "collectible": true,
+      "cost": 3,
+      "dbfId": 110769,
+      "durability": 0,
+      "flavor": "打扰一下，是你把我的订书机拿走了吧……",
+      "health": 3,
+      "id": "WORK_016",
+      "isMiniSet": true,
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "狱火订书器",
+      "rarity": "COMMON",
+      "set": "ISLAND_VACATION",
+      "text": "在你的英雄攻击后，对你的英雄造成3点伤害。",
+      "type": "WEAPON"
+    },
+    {
+      "artist": "John Loren",
+      "attack": 1,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 98762,
+      "flavor": "会挖矿的狗头人，消耗为2点，生命值极低，还能给你提供资源……这不是《魔兽大作战》吗？",
+      "health": 1,
+      "howToEarnGolden": "可以在<i>决战荒芜之地</i>奖励路线中获得该奖励。",
+      "id": "WW_001",
+      "mechanics": [
+        "BATTLECRY",
+        "EXCAVATE"
+      ],
+      "name": "狗头人矿工",
+      "rarity": "COMMON",
+      "set": "WILD_WEST",
+      "text": "<b>战吼：</b>\n<b>发掘</b>一个宝藏。",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "dbfId": 99205,
+      "id": "WW_001t14e",
+      "name": "艾泽里特光芒",
+      "set": "WILD_WEST",
+      "text": "法力值消耗为（0）点。",
+      "type": "ENCHANTMENT"
+    },
+    {
+      "artist": "Konstantin Turovec",
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 98740,
+      "id": "WW_001t3",
+      "mechanics": [
+        "DISCOVER"
+      ],
+      "name": "愚人艾泽里特",
+      "rarity": "COMMON",
+      "set": "WILD_WEST",
+      "text": "<b>发现</b>一张法力值消耗为（2）的卡牌，其消耗变为（0）点。",
+      "type": "SPELL"
+    },
+    {
+      "artist": "James Ryman",
+      "cardClass": "DEMONHUNTER",
+      "collectible": true,
+      "cost": 4,
+      "dbfId": 100362,
+      "flavor": "我原本以为，库尔特鲁斯会更喜欢战刃。",
+      "id": "WW_405",
+      "mechanics": [
+        "ImmuneToSpellpower"
+      ],
+      "name": "迅疾连射",
+      "rarity": "RARE",
+      "set": "WILD_WEST",
+      "spellSchool": "FEL",
+      "text": "造成$6点伤害，分配到生命值最低的敌人身上。",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Eva Widermann",
+      "attack": 6,
+      "cardClass": "DEMONHUNTER",
+      "collectible": true,
+      "cost": 6,
+      "dbfId": 100363,
+      "flavor": "集齐三只，就能凑成一件史诗级\nT恤。",
+      "health": 6,
+      "id": "WW_406",
+      "mechanics": [
+        "OUTCAST",
+        "RUSH"
+      ],
+      "name": "午夜啸狼",
+      "race": "BEAST",
+      "races": [
+        "BEAST"
+      ],
+      "rarity": "COMMON",
+      "set": "WILD_WEST",
+      "text": "<b>突袭</b>。<b>流放：</b>召唤一个本随从的复制。",
+      "type": "MINION"
+    },
+    {
+      "artist": "Kleston Marques",
+      "attack": 2,
+      "cardClass": "NEUTRAL",
+      "collectible": true,
+      "cost": 2,
+      "dbfId": 101871,
+      "flavor": "桶沿赴酒店，旧店沽酒酽。酒筵谷酒鲜，酒仙复同宴。",
+      "health": 2,
+      "id": "WW_423",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "沙龙酒仙",
+      "rarity": "COMMON",
+      "set": "WILD_WEST",
+      "targetingArrowText": "将一个友方随从移回手牌，并使其获得+2/+2。",
+      "text": "<b>战吼：</b>将一个友方随从移回你的手牌，使其获得+2/+2。",
+      "type": "MINION"
+    }
+  ]
+}

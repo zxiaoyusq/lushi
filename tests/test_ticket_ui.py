@@ -154,7 +154,7 @@ def test_corrupt_ledger_prevents_start_before_engine_input():
 def test_ui_reads_auto_focus_without_changing_ticket_identity(tmp_path, enabled):
     (tmp_path / "Hearthstone.exe").touch()
     app = SimpleNamespace(
-        config_data=Config(mode="arena", arena_ticket_goal=10, arena_task_id="ongoing"),
+        config_data=Config(backend="windows", mode="arena", arena_ticket_goal=10, arena_task_id="ongoing"),
         path_var=Var(str(tmp_path)), deck_var=Var("快攻瞎"),
         strategy_var=Var("均衡 · 场面优先"), games_var=Var("10"),
         minutes_var=Var("60"), delay_var=Var("1.3"), auto_focus_var=Var(enabled),

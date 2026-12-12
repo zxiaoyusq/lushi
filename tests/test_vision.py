@@ -33,6 +33,8 @@ def test_low_confidence_buttons_cannot_trigger_click():
     (["传统对战", "酒馆战棋"], "unknown"),  # Same point is not a vertical button stack.
     (["胜利", "点击继续"], "result"),
     (["连接已中断", "开始"], "disconnected"),
+    (["点击开始", "请求巴超时文", "启动炉石传说》"], "disconnected"),
+    (["操作超时", "等待对手"], "unknown"),
     (["选择起始手牌"], "mulligan"),
     (["普通不相关文本"], "unknown"),
 ])

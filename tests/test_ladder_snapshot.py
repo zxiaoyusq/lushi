@@ -114,8 +114,18 @@ def test_chosen_old_god_uses_actual_suboption_and_target(cards, cid, skill, targ
     assert policy.choose(state).kind == "end_turn"
 
 
+@pytest.mark.parametrize("raw,expected", [
+    ("造成6点伤害。0造成24点伤害。", "造成6点伤害。\n四倍效果　造成24点伤害。"),
+    ("造成6点伤害。", "造成6点伤害。"),
+])
+def test_god_ability_only_displays_an_upgrade_when_supplied(raw, expected):
+    assert printed_text({"id": "BE_013t1", "text": raw}) == expected
+
+
 def test_conditional_text_in_the_card_browser_and_god_abilities(cards):
     assert "123141" not in printed_text(cards.get("CATA_479"))
     assert "10只" in printed_text(cards.get("SW_075"))
-    assert "四倍效果" in printed_text(cards.get("BE_013t1"))
+    # Newer card data describes the multiplier on the parent only.
+    assert "四倍" in printed_text(cards.get("BE_013"))
+    assert "造成6点伤害" in printed_text(cards.get("BE_013t1"))
     assert all(len(powers) == 4 and all(printed_text(cards.get(cid)) for cid in powers) for powers in ABILITIES.values())

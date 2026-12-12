@@ -29,7 +29,7 @@ def test_automatic_run_requires_license_before_driver_initialization(tmp_path, m
         calls.append("driver")
         raise AssertionError("Unlicensed run created an input driver")
     monkeypatch.setattr("lushi.engine.WindowsDriver", forbidden_driver)
-    config = Config(mode=mode)
+    config = Config(backend="windows", mode=mode)
     config.validate = lambda: None
     engine = Engine(config, emit=events.append)
     engine.run()
@@ -60,7 +60,7 @@ def test_observe_can_read_without_license_and_cannot_input(tmp_path, monkeypatch
     monkeypatch.setattr("lushi.cards.Cards", Cards)
     monkeypatch.setattr("lushi.policy.Policy", lambda *args, **kwargs: None)
     monkeypatch.setattr("lushi.engine.Vision", lambda: None)
-    config = Config()
+    config = Config(backend="windows")
     config.validate = lambda: None
     engine = Engine(config)
     engine.follower = SimpleNamespace(poll=lambda: None, parser=SimpleNamespace(state=GameState()), generation=1)
@@ -123,6 +123,7 @@ def test_constructor_installs_default_license_gate_except_read_only(monkeypatch,
             setattr(self, name, function)
             return function
     monkeypatch.setattr("lushi.driver.C.WinDLL", lambda *args, **kwargs: FakeDLL(), raising=False)
+    monkeypatch.setattr("lushi.driver.os", SimpleNamespace(name="nt"))
     monkeypatch.setattr(WindowsDriver, "find_window", lambda self: 123)
     driver = WindowsDriver(threading.Event(), ".", read_only=read_only)
     if read_only:
@@ -234,7 +235,7 @@ def test_cli_runtime_entries_delegate_to_same_engine_gate(monkeypatch, command, 
         def run(self, *, observe=False): calls.append((self.config.mode, observe))
         def stop(self): pass
     monkeypatch.setattr("lushi.engine.Engine", EngineEntry)
-    monkeypatch.setattr(Config, "load", classmethod(lambda cls: Config()))
+    monkeypatch.setattr(Config, "load", classmethod(lambda cls: Config(backend="windows")))
     monkeypatch.setattr("sys.argv", ["lushi", command, "--mode", mode])
     cli.main()
     assert calls == [(mode, observe)]
@@ -250,7 +251,7 @@ def test_cli_diagnose_constructs_only_read_only_driver(tmp_path, monkeypatch):
     monkeypatch.setattr("lushi.driver.WindowsDriver", DiagnosticDriver)
     monkeypatch.setattr("lushi.vision.Vision", lambda: SimpleNamespace(read=lambda frame: Scene([])))
     monkeypatch.setattr("lushi.config.DATA", tmp_path)
-    monkeypatch.setattr(Config, "load", classmethod(lambda cls: Config()))
+    monkeypatch.setattr(Config, "load", classmethod(lambda cls: Config(backend="windows")))
     monkeypatch.setattr("sys.argv", ["lushi", "diagnose"])
     cli.main()
     assert flags == [True]

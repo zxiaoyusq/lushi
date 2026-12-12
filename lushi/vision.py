@@ -100,6 +100,33 @@ class Scene:
         return None
 
     @property
+    def card_ban_close(self):
+        titles = [b for b in self.boxes if normalized(b.text) == "卡牌禁用提示"
+                  and .43 <= b.x <= .57 and .54 <= b.y <= .62]
+        bodies = [b for b in self.boxes if normalized(b.text) == "这张牌已在竞技模式中被禁用"
+                  and .40 <= b.x <= .60 and .60 <= b.y <= .68]
+        if (len(titles) != 1 or len(bodies) != 1 or min(titles[0].score, bodies[0].score) < .9
+                or titles[0].y >= bodies[0].y):
+            return None
+        controls = [b for b in self.boxes if b.score >= .55 and .28 <= b.x <= .72 and .68 <= b.y <= .77]
+        if len(controls) == 1:
+            close = controls[0]
+            if normalized(close.text) == "关闭" and close.score >= .9 and .46 <= close.x <= .54:
+                return close.x, close.y
+        return None
+
+    @property
+    def card_update_confirm(self):
+        titles = [b for b in self.boxes if normalized(b.text) == "以下卡牌有所变动"
+                  and b.score >= .9 and .41 <= b.x <= .59 and .17 <= b.y <= .34]
+        controls = [b for b in self.boxes if b.score >= .55 and .25 <= b.x <= .75 and .76 <= b.y <= .87]
+        if len(titles) == 1 and len(controls) == 1:
+            ok = controls[0]
+            if normalized(ok.text) == "确定" and ok.score >= .9 and abs(ok.x - titles[0].x) <= .04:
+                return ok.x, ok.y
+        return None
+
+    @property
     def weekly_notice_title(self):
         return any(normalized(b.text) == "你的每周任务" and b.score >= .90
                    and .42 <= b.x <= .58 and .15 <= b.y <= .30 for b in self.boxes)
@@ -139,8 +166,15 @@ class Scene:
         if self.find("通行证") and self.find("在商店", x_min=.57):
             return "battle_pass_offer"
         if self.find("断开连接", "连接已中断", "请重新登录", "游戏已关闭"): return "disconnected"
+        # On the Chinese Mac login screen the timeout can overlap the startup notice.
+        if self.find("超时", x_min=.25, x_max=.75) and self.find("启动炉石传说", x_min=.25, x_max=.75):
+            return "disconnected"
         if self.find("发生错误", "等待几分钟") and self.find("确定", "确认"):
             return "match_error"
+        if self.find("以下卡牌有所变动", exact=True, y_max=.36):
+            return "card_update"
+        if self.find("卡牌禁用提示", exact=True, y_min=.5, y_max=.65):
+            return "card_ban"
         if self.weekly_notice_title:
             return "weekly_notice"
         if self.find("寻找对手", "搜寻对手", "正在匹配", "搜索对手", "旗鼓相当"):

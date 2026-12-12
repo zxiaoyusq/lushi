@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import configparser
 import json
 import os
 import re
@@ -19,6 +20,8 @@ DATA = ROOT / "runtime"
 CONSTRUCTED_MODES = {"casual": "休闲", "standard": "标准", "wild": "狂野"}
 RANKED_FORMATS = {"standard": "FT_STANDARD", "wild": "FT_WILD"}
 DECK_FORMATS = {"FT_STANDARD": 2, "FT_WILD": 1}
+_LOG_SETTINGS = {"LogLevel": "1", "FilePrinting": "True", "ConsolePrinting": "False",
+                 "ScreenPrinting": "False", "Verbose": "True"}
 
 
 def native_backend() -> str:
@@ -198,24 +201,70 @@ def decks_for_mode(available, mode):
     return [deck for deck in available if deck["format"] in allowed]
 
 
-def enable_logs() -> Path:
-    """Merge relevant sections, preserving other settings and a dated backup."""
-    import configparser
+def log_config_path() -> Path:
     preferences = (Path.home() / "Library/Preferences" if native_backend() == "macos"
                    else Path(os.environ["LOCALAPPDATA"]))
-    path = preferences / "Blizzard/Hearthstone/log.config"
+    return preferences / "Blizzard/Hearthstone/log.config"
+
+
+def _mac_logs_enabled(text: str, sections: tuple[str, ...]) -> bool:
+    parser = configparser.ConfigParser(strict=False, interpolation=None)
+    parser.read_string(text)
+    try:
+        return all(parser.getint(section, "LogLevel", fallback=0) == 1
+                   and parser.getboolean(section, "FilePrinting", fallback=False)
+                   and parser.getboolean(section, "Verbose", fallback=False) for section in sections)
+    except ValueError:
+        return False
+
+
+def mac_log_setup_issue(install: str, mode: str) -> str:
+    """检查本次启动是否加载了当前模式所需的日志设置。"""
+    path = log_config_path()
+    sections = ("Power", "Arena" if mode == "arena" else "Decks")
+    try:
+        with path.open(encoding="utf-8-sig") as stream:
+            enabled = _mac_logs_enabled(stream.read(), sections)
+            modified = datetime.fromtimestamp(os.fstat(stream.fileno()).st_mtime)
+    except FileNotFoundError:
+        enabled = False
+    except (OSError, UnicodeError, configparser.Error, ValueError):
+        return f"无法读取炉石日志设置，请检查 {path} 后重新启用游戏日志"
+    if not enabled:
+        return "请在控制台点击「启用游戏日志」，再完全退出并重新打开炉石"
+    session = latest_session(install)
+    if session is None:
+        return "尚未找到炉石日志目录，请从战网启动游戏"
+    if re.fullmatch(r"Hearthstone_\d{4}(?:_\d{2}){5}", session.name):
+        configured_at = modified.strftime("Hearthstone_%Y_%m_%d_%H_%M_%S")
+        if session.name < configured_at or (session.name == configured_at
+                and not any((session / f"{section}.log").is_file() for section in sections)):
+            return "当前炉石在日志配置前启动，请完全退出并重新打开炉石"
+    elif not any((session / f"{section}.log").is_file() for section in (*sections, "Hearthstone")):
+        # 旧布局直接在 Logs 下写入日志，空目录不能说明游戏已启动。
+        return "尚未找到炉石会话日志，请从战网启动游戏"
+    # 新会话可以在本局开始时才创建 Power.log，无需在大厅等待该文件出现。
+    return ""
+
+
+def enable_logs() -> Path:
+    """Merge relevant sections, preserving other settings and a dated backup."""
+    path = log_config_path()
+    sections = ("Power", "Decks", "Arena")
     parser = configparser.ConfigParser(strict=False)
     parser.optionxform = str
     if path.exists():
         original = path.read_text(encoding="utf-8-sig")
+        # macOS 会话检查依赖配置修改时间。已启用时保留原文件和用户的输出偏好。
+        if native_backend() == "macos" and _mac_logs_enabled(original, sections):
+            return path
         parser.read_string(original)
         backup = path.with_name("log.config." + datetime.now().strftime("%Y%m%d%H%M%S") + ".bak")
         backup.write_text(original, encoding="utf-8")
-    for section in ("Power", "Decks", "Arena"):
+    for section in sections:
         if not parser.has_section(section):
             parser.add_section(section)
-        for key, value in {"LogLevel": "1", "FilePrinting": "True", "ConsolePrinting": "False",
-                           "ScreenPrinting": "False", "Verbose": "True"}.items():
+        for key, value in _LOG_SETTINGS.items():
             parser.set(section, key, value)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as stream:

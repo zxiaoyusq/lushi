@@ -2,6 +2,7 @@ import base64
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from queue import Queue
 from types import SimpleNamespace
 
 import pytest
@@ -147,6 +148,53 @@ def test_bad_offline_file_preserves_the_existing_cache(issuer, tmp_path, variant
     assert issuer["cache"].read_bytes() == original
     assert issuer["calls"] == initial_calls
     assert manager.require_valid()["license_id"] == "lic-test"
+
+
+@pytest.mark.parametrize("mismatched_device, kind, heading, detail, saved_license", [
+    (False, "info", "离线授权导入成功", "本机授权有效至", "lic-import"),
+    (True, "error", "离线授权导入失败", "当前设备不匹配", "lic-test"),
+])
+def test_controller_reports_the_import_result_with_an_existing_valid_license(
+        issuer, tmp_path, monkeypatch, mismatched_device, kind, heading, detail, saved_license):
+    from lushi import ui
+
+    manager = activated(issuer)
+    candidate = issuer["claims"](license_id="lic-import")
+    if mismatched_device:
+        candidate["device_id"] = "b" * 64
+    path = tmp_path / "import.lushi-license"
+    path.write_text(json.dumps(issuer["sign"](candidate)), encoding="utf-8")
+
+    statuses, descriptions, dialogs = [], [], []
+    control = SimpleNamespace(configure=lambda **_: None)
+    app = SimpleNamespace(
+        license_busy=False, running=False, closing=False, log_setup_busy=False,
+        license_manager=manager, events=Queue(), start_button=control, license_actions=(control,),
+        license_detail_var=SimpleNamespace(set=descriptions.append),
+        license_expiry_var=SimpleNamespace(get=lambda: "2028-02-01 01:00:00"),
+        _show_license=statuses.append, _update_log_setup_controls=lambda: None,
+        after=lambda *_: None,
+    )
+    app._finish_license_action = lambda event: ui.App._finish_license_action(app, event)
+    app._drain = lambda: ui.App._drain(app)
+    monkeypatch.setattr(ui.filedialog, "askopenfilename", lambda **_: str(path))
+    monkeypatch.setattr(ui.messagebox, "showinfo", lambda _, body, **kwargs: dialogs.append(("info", body, kwargs)))
+    monkeypatch.setattr(ui.messagebox, "showerror", lambda _, body, **kwargs: dialogs.append(("error", body, kwargs)))
+
+    ui.App._license_action(app, "import")
+    completion = app.events.get(timeout=3)
+    assert not dialogs
+    app.events.put(completion)
+    app._drain()
+
+    assert not app.license_busy
+    assert statuses[0]["valid"]
+    assert manager.require_valid()["license_id"] == saved_license
+    assert len(dialogs) == 1
+    actual_kind, body, options = dialogs[0]
+    assert (actual_kind, body) == (kind, heading)
+    assert options["parent"] is app
+    assert detail in options["detail"] and heading in descriptions[-1]
 
 
 def test_import_of_old_signed_file_preserves_clock_rollback_protection(issuer, tmp_path):

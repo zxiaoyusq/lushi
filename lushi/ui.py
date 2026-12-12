@@ -125,6 +125,9 @@ class App(tk.Tk):
         self._build()
         self._show_license(self.license_manager.status())
         self._device_changed()
+        if sys.platform == "darwin" and not smoke:
+            self._refresh_mac_permissions()
+            self.bind("<Activate>", self._mac_activated, add=True)
         self._log("控制台已就绪。" + self._ready_message())
         self._log(self._focus_message())
         if self.load_error:
@@ -236,6 +239,8 @@ class App(tk.Tk):
         title = tk.Frame(header, bg=BG)
         title.pack(fill="x", pady=(4, 0))
         self._label(title, "把每一步，落在牌桌上。", size=21, bold=True, bg=BG).pack(side="left")
+        ttk.Button(title, textvariable=self.license_status_var, style="Compact.TButton",
+                   command=lambda: self.tabs.select(self.authorization_tab)).pack(side="right", padx=(14, 0))
         self._label(title, var=self.badge_var, size=10, color=GREEN, bg=BG).pack(side="right")
         self._label(header, "休闲 / 标准 / 普通竞技场 · 本地认牌与决策 · 运行记录可追溯", color=MUTED, bg=BG).pack(anchor="w", pady=(5, 0))
 
@@ -339,12 +344,31 @@ class App(tk.Tk):
         self.observe_button.pack(side="left", padx=(0, 9))
         self.stop_button = ttk.Button(actions, text="■  停止", style="Stop.TButton", command=self._stop, state="disabled")
         self.stop_button.pack(side="left", padx=(0, 9))
+        if sys.platform == "darwin":
+            test = ttk.Button(actions, text="测试点击（仅大厅）  ⌘4", command=lambda: self._start(click_test=True))
+            test.pack(side="left", padx=(0, 9))
+            self.controls.append((test, "normal"))
+            self.bind("<Command-Key-4>", lambda event: test.invoke())
         self.refresh_button = ttk.Button(actions, text="刷新卡组", command=self._refresh_decks)
         self.refresh_button.pack(side="right")
         self.controls.append((self.refresh_button, "normal"))
         ttk.Button(actions, text="职业策略库", command=self._open_strategy_library).pack(side="right", padx=8)
         self._label(body, var=self.focus_help_var, size=9, wraplength=900, justify="left",
                     color=MUTED).pack(anchor="w", pady=(10, 12))
+        if sys.platform == "darwin":
+            from .mac_driver import MAC_PERMISSIONS
+            access = tk.Frame(body, bg=PANEL)
+            access.pack(fill="x", pady=(0, 10))
+            self._label(access, "系统权限", bold=True).pack(side="left")
+            self.mac_permission_buttons = {}
+            for index, (key, (label, _, _)) in enumerate(MAC_PERMISSIONS.items(), start=1):
+                button = ttk.Button(access, style="Compact.TButton", text=label,
+                                    command=lambda name=key: self._request_mac_permission(name))
+                button.pack(side="left", padx=(9, 0))
+                self.mac_permission_buttons[key] = button
+                self.bind(f"<Command-Key-{index}>", lambda event, name=key: self._request_mac_permission(name))
+            self.mac_permission_label = self._label(access, size=9, color=GOLD)
+            self.mac_permission_label.pack(side="left", padx=(12, 0))
         log_header = tk.Frame(body, bg=PANEL)
         log_header.pack(fill="x", pady=(0, 6))
         self._label(log_header, "执行记录", bold=True).pack(side="left")
@@ -568,8 +592,32 @@ class App(tk.Tk):
                 message = "授权处理失败，请稍后重试或联系发行方。"
             status = self.license_manager.status()
             if message: status["message"] = message
-            self.events.put({"event": "_license_done", "status": status, "message": message})
+            self.events.put({"event": "_license_done", "action": action, "status": status, "message": message})
         threading.Thread(target=worker, daemon=True, name="license-request").start()
+
+    def _finish_license_action(self, event):
+        self.license_busy = False
+        status = event["status"]
+        message = event.get("message")
+        self._show_license(status)
+        if message:
+            self.license_detail_var.set(message)
+        for widget in self.license_actions:
+            widget.configure(state="disabled" if self.running else "normal")
+        self._update_log_setup_controls()
+
+        if event.get("action") != "import" or self.closing:
+            return
+        if message or not status.get("valid"):
+            title = "离线授权导入失败"
+            detail = message or status.get("message") or "请检查授权文件后重试。"
+            show_result = messagebox.showerror
+        else:
+            title = "离线授权导入成功"
+            detail = f"本机授权有效至 {self.license_expiry_var.get()}。"
+            show_result = messagebox.showinfo
+        self.license_detail_var.set(f"{title}。{detail}")
+        show_result(title, title, detail=detail, parent=self)
 
     def _ready_message(self):
         if self.mode_var.get() == "普通竞技场":
@@ -1118,6 +1166,49 @@ class App(tk.Tk):
         self.start_button.configure(state="disabled" if busy or self.license_busy else "normal")
         self.observe_button.configure(state="disabled" if busy else "normal")
 
+    def _mac_activated(self, event):
+        if event.widget is self and not self.closing and not self.running:
+            self._refresh_mac_permissions()
+
+    def _refresh_mac_permissions(self, *, observe=False):
+        from .mac_driver import MAC_PERMISSIONS, mac_permission_issue, mac_permissions
+        try:
+            permissions = mac_permissions()
+        except RuntimeError as error:
+            self.mac_permission_label.configure(text="无法检查系统权限", fg=RED)
+            return str(error)
+        for index, (key, allowed) in enumerate(permissions.items(), start=1):
+            label = MAC_PERMISSIONS[key][0]
+            self.mac_permission_buttons[key].configure(
+                text=f"{label} · 已允许" if allowed else f"开启{label}  ⌘{index}",
+                state="disabled" if allowed or self.running else "normal")
+        ready = all(permissions.values())
+        if ready:
+            hint = "权限已就绪"
+        elif permissions["screen_capture"]:
+            hint = "可只读观察，自动操作还需要权限"
+        else:
+            hint = "读取游戏画面需要屏幕录制"
+        self.mac_permission_label.configure(text=hint, fg=GREEN if ready else GOLD)
+        issue = mac_permission_issue({"screen_capture": permissions["screen_capture"]} if observe else permissions)
+        if not issue and self.phase_var.get() == "等待系统权限" and ready:
+            self.phase_var.set("等待开始")
+            self.message_var.set("系统权限已就绪，可以开始对战。")
+            self._log("系统权限已就绪。", "success")
+        return issue
+
+    def _request_mac_permission(self, key):
+        if self.running:
+            return
+        from .mac_driver import MAC_PERMISSIONS, request_mac_permission
+        label = MAC_PERMISSIONS[key][0]
+        self._log(f"正在检查{label}。若系统要求重新打开应用，请按提示重启控制台。")
+        try:
+            request_mac_permission(key)
+        except RuntimeError as error:
+            messagebox.showerror("系统权限", str(error), parent=self)
+        self._refresh_mac_permissions()
+
     def _set_running(self, running):
         self.running = running
         if running:
@@ -1129,14 +1220,19 @@ class App(tk.Tk):
         self._update_log_setup_controls()
         self._update_badge()
         self._mode_changed()
+        if sys.platform == "darwin" and not self._smoke:
+            self._refresh_mac_permissions()
 
-    def _start(self, observe=False, scheduled=False):
+    def _start(self, observe=False, scheduled=False, *, click_test=False):
         if self.running or self.license_busy or self.log_setup_busy:
             return
-        if not self._save(quiet=True):
+        if click_test and self.managed:
+            self.message_var.set("请先停止定时托管再测试点击。")
+            return
+        if not click_test and not self._save(quiet=True):
             if scheduled: self._disarm()
             return
-        if not observe and self.config_data.mode == "arena" and self.config_data.arena_ticket_goal:
+        if not click_test and not observe and self.config_data.mode == "arena" and self.config_data.arena_ticket_goal:
             try:
                 progress = self._ticket_progress()
             except (OSError, ValueError) as exc:
@@ -1162,11 +1258,21 @@ class App(tk.Tk):
                 self._log("未启动自动对战：" + status["message"], "error")
                 if scheduled: self._disarm()
                 return
+        if click_test or self.config_data.backend == "macos":
+            issue = self._refresh_mac_permissions(observe=observe)
+            if issue:
+                self.tabs.select(0)
+                self.phase_var.set("等待系统权限")
+                self.message_var.set(issue)
+                self._log("未启动：" + issue, "error")
+                if scheduled: self._disarm()
+                return
         try:
             from .engine import Engine
             # The desktop controller owns scheduling. A manual Start always starts now,
             # and a scheduled run is launched only after the local window is active.
-            self.engine = Engine(replace(self.config_data, schedule_enabled=False), emit=self.events.put)
+            config = self._device_config() if click_test else self.config_data
+            self.engine = Engine(replace(config, schedule_enabled=False), emit=self.events.put)
         except Exception as exc:
             self._log(f"启动失败：{exc}", "error")
             messagebox.showerror("启动失败", str(exc), parent=self)
@@ -1180,12 +1286,15 @@ class App(tk.Tk):
         self.stats_vars["actions"].set("0")
         self.phase_var.set("只读观察启动中" if observe else "准备运行")
         name = self._device_label()
-        self.message_var.set(f"正在连接 {name}，请在该实例中打开炉石。" if self.config_data.backend == "mumu" else
+        self.message_var.set("正在检查炉石画面，只测试一次大厅点击。F8 停止。" if click_test else
+                             f"正在连接 {name}，请在该实例中打开炉石。" if self.config_data.backend == "mumu" else
                              "正在初始化只读观察，请保持炉石在前台。" if observe else
                              "正在初始化引擎，自动恢复炉石前台已开启，F8 停止。" if self.config_data.auto_focus else
                              "正在初始化引擎，请保持炉石在前台。")
         self._set_running(True)
-        if self.config_data.mode == "arena":
+        if click_test:
+            self._log("仅点击一次启动页入口、已识别的启动通知或主菜单的竞技模式入口，不匹配、不使用通票。")
+        elif self.config_data.mode == "arena":
             if observe:
                 self._log(f"{name} · 开始只读观察 · 普通竞技场")
             elif self.config_data.arena_ticket_goal:
@@ -1198,15 +1307,18 @@ class App(tk.Tk):
             self._log(f"{name} · 开始{mode} · {self.config_data.deck_name} · {self.config_data.max_games} 局")
         if scheduled:
             self.schedule_started = self.schedule_window
-        self.worker = threading.Thread(target=self._run_worker, args=(self.engine, observe), daemon=True,
+        self.worker = threading.Thread(target=self._run_worker, args=(self.engine, observe, click_test), daemon=True,
                                        name="lushi-engine")
         self.worker.start()
-        if self.config_data.backend in ("windows", "macos"):
+        if config.backend in ("windows", "macos"):
             self.iconify()
 
-    def _run_worker(self, engine, observe):
+    def _run_worker(self, engine, observe, click_test=False):
         try:
-            engine.run(observe=observe)
+            if click_test:
+                engine.run(click_test=True)
+            else:
+                engine.run(observe=observe)
         except Exception as exc:
             self.events.put({"event": "error", "message": str(exc)})
             DATA.mkdir(parents=True, exist_ok=True)
@@ -1327,13 +1439,7 @@ class App(tk.Tk):
                     self._finish_device_work(event)
                     continue
                 if kind == "_license_done":
-                    self.license_busy = False
-                    self._show_license(event["status"])
-                    if event.get("message"):
-                        self.license_detail_var.set(event["message"])
-                    for widget in self.license_actions:
-                        widget.configure(state="disabled" if self.running else "normal")
-                    self._update_log_setup_controls()
+                    self._finish_license_action(event)
                     continue
                 if kind == "_worker_done":
                     self._set_running(False)

@@ -26,7 +26,7 @@ def isolated_engine(tmp_path, monkeypatch):
     monkeypatch.setattr("lushi.policy.Policy", lambda *args, **kwargs: None)
     monkeypatch.setattr("lushi.licensing.LicenseManager", lambda: SimpleNamespace(
         require_valid=lambda: {}, refresh_if_needed=lambda: {}))
-    config = Config(mode="arena", arena_ticket_goal=10, arena_task_id="saved-task")
+    config = Config(backend="windows", mode="arena", arena_ticket_goal=10, arena_task_id="saved-task")
     config.validate = lambda: None
     events = []
     engine = Engine(config, emit=events.append)

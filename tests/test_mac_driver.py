@@ -89,6 +89,63 @@ def test_moved_window_or_occlusion_pauses_input(driver):
     assert driver.events == []
 
 
+@pytest.mark.parametrize("hit", [0, 8, 9])
+def test_full_display_overlay_requires_positive_game_hit(driver, hit):
+    driver.windows.insert(0, window(9, 99, (-1920, 0, 1920, 1080)))
+    driver.q.CGMainDisplayID = lambda: 1
+    def target(point, below):
+        assert point == (-500, 736) and below == 0
+        return hit
+    driver.kit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_ = target
+    if hit == driver.window_id:
+        driver.click((.5, .5))
+        assert [e[0] for e in driver.events] == [0, 1, 2]
+    else:
+        with pytest.raises(PointOccluded):
+            driver.click((.5, .5))
+        assert not driver.events
+
+
+def test_mouse_moved_during_hover_never_sends_button_down(driver):
+    readings = iter([(-500, 344), (-482, 344)])
+    driver._cursor = lambda: next(readings)
+    with pytest.raises(InputPaused, match="鼠标已移开"):
+        driver.click((.5, .5))
+    assert driver.events == [(driver.q.kCGEventMouseMoved, (-500, 344), False)]
+
+
+def test_permission_check_lists_missing_items_without_requesting_them(monkeypatch):
+    import lushi.mac_driver as mac
+
+    requested = []
+    q = NS(CGPreflightScreenCaptureAccess=lambda: True,
+           CGPreflightPostEventAccess=lambda: False,
+           CGPreflightListenEventAccess=lambda: False,
+           CGRequestPostEventAccess=lambda: requested.append("post") or True)
+    monkeypatch.setattr(mac, "mac_frameworks", lambda: (None, q))
+    result = mac.mac_permissions()
+    assert result == {"screen_capture": True, "accessibility": False, "input_monitoring": False}
+    issue = mac.mac_permission_issue(result)
+    assert "辅助功能" in issue and "输入监控" in issue and "屏幕录制" not in issue
+    assert mac.mac_permissions(read_only=True) == {"screen_capture": True}
+    mac.request_mac_permission("screen_capture")
+    assert not requested
+    mac.request_mac_permission("accessibility")
+    assert requested == ["post"]
+
+
+def test_permission_denied_opens_only_corresponding_pane(monkeypatch):
+    import lushi.mac_driver as mac
+
+    urls = []
+    q = NS(CGPreflightListenEventAccess=lambda: False, CGRequestListenEventAccess=lambda: False)
+    kit = NS(NSURL=NS(URLWithString_=str),
+             NSWorkspace=NS(sharedWorkspace=lambda: NS(openURL_=lambda url: urls.append(url) or True)))
+    monkeypatch.setattr(mac, "mac_frameworks", lambda: (kit, q))
+    mac.request_mac_permission("input_monitoring")
+    assert urls == ["x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"]
+
+
 def test_read_only_can_capture_background_and_cannot_activate_or_input(driver, monkeypatch):
     driver.read_only = True
     driver.foreground = lambda: False

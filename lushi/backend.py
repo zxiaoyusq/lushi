@@ -1,7 +1,7 @@
 """Resolve the selected game's device and log source without touching other clients."""
 from pathlib import Path
 
-from .config import DATA, enable_logs
+from .config import DATA, enable_logs, mac_log_setup_issue
 
 
 def list_mumu_instances(config):
@@ -41,5 +41,8 @@ def enable_backend_logs(config) -> str:
         mirror = MuMuLogs(open_mumu(config))
         path = mirror.enable_logs()
         return f"MuMu 实例 {config.mumu_index} 的炉石日志已配置。下次启动安卓炉石时生效。\n{path}"
-    platform_name = "macOS" if config.backend == "macos" else "Windows"
-    return f"日志设置已写入 {enable_logs()}。请重启 {platform_name} 炉石使设置生效。"
+    path = enable_logs()
+    if config.backend == "macos":
+        issue = mac_log_setup_issue(config.install_dir, config.mode)
+        return f"macOS 炉石日志已配置。{issue or '当前会话无需重启'}。\n{path}"
+    return f"日志设置已写入 {path}。请重启 Windows 炉石使设置生效。"

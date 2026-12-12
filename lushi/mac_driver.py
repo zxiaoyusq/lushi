@@ -50,33 +50,76 @@ def _capture_window(window_id):
             raise RuntimeError("macOS 无法截取炉石窗口，请确认游戏可见，且工具有屏幕录制权限") from error
 
 
+def mac_frameworks():
+    try:
+        import AppKit
+        import Quartz
+    except ImportError as error:
+        raise RuntimeError("缺少 macOS 窗口依赖。请用启动工具的 Python 安装 requirements-macos.txt") from error
+    return AppKit, Quartz
+
+
+MAC_PERMISSIONS = {
+    "screen_capture": ("屏幕录制", "ScreenCapture", "ScreenCapture"),
+    "accessibility": ("辅助功能", "PostEvent", "Accessibility"),
+    "input_monitoring": ("输入监控", "ListenEvent", "ListenEvent"),
+}
+
+
+def mac_permissions(*, read_only=False, quartz=None):
+    """Check the actual launching process, without opening any system dialogs."""
+    q = quartz if quartz is not None else mac_frameworks()[1]
+    return {key: bool(getattr(q, f"CGPreflight{api}Access")())
+            for key, (_, api, _) in MAC_PERMISSIONS.items()
+            if not read_only or key == "screen_capture"}
+
+
+def request_mac_permission(key):
+    """Ask macOS about just the selected permission. Only the user can grant it."""
+    kit, q = mac_frameworks()
+    label, api, pane = MAC_PERMISSIONS[key]
+    if getattr(q, f"CGPreflight{api}Access")():
+        return
+    if not getattr(q, f"CGRequest{api}Access")():
+        url = kit.NSURL.URLWithString_(f"x-apple.systempreferences:com.apple.preference.security?Privacy_{pane}")
+        if not kit.NSWorkspace.sharedWorkspace().openURL_(url):
+            raise RuntimeError(f"请打开「系统设置 → 隐私与安全性 → {label}」")
+
+
+def mac_permission_issue(permissions):
+    missing = [MAC_PERMISSIONS[key][0] for key, allowed in permissions.items() if not allowed]
+    if not missing:
+        return ""
+    return "请在「系统设置 → 隐私与安全性」为当前程序开启" + "、".join(missing) + "。"
+
+
 class MacDriver(DesktopDriver):
     def __init__(self, stop_event, install_dir, *, read_only=False):
         if sys.platform != "darwin":
             raise RuntimeError("macOS 原生客户端模式需要在 Mac 上运行")
-        import AppKit
-        import Quartz
         from .config import mac_install_root
 
-        self.q, self.kit = Quartz, AppKit
+        self.kit, self.q = mac_frameworks()
         self.stop_event, self.read_only = stop_event, read_only
         self.bundle = (mac_install_root(install_dir) / "Hearthstone.app").resolve()
         self.authorization_check = None
         self._captured_rect = None
         self._close = threading.Event()
         self._watchdog = None
-        if not self.q.CGPreflightScreenCaptureAccess() and not self.q.CGRequestScreenCaptureAccess():
-            raise RuntimeError("请在「系统设置 → 隐私与安全性 → 屏幕录制」允许当前程序，然后重启程序")
-        self._listen_allowed = self.q.CGPreflightListenEventAccess()
+        permissions = mac_permissions(read_only=read_only, quartz=self.q)
+        for key, allowed in permissions.items():
+            if not allowed:
+                api = MAC_PERMISSIONS[key][1]
+                permissions[key] = bool(getattr(self.q, f"CGRequest{api}Access")())
+                if not permissions[key]:
+                    raise RuntimeError(mac_permission_issue(permissions))
+        self._listen_allowed = self.q.CGPreflightListenEventAccess() if read_only else permissions["input_monitoring"]
         if not read_only:
             from .licensing import LicenseManager
             self.authorization_check = LicenseManager().require_valid
-            if not self.q.CGPreflightPostEventAccess() and not self.q.CGRequestPostEventAccess():
-                raise RuntimeError("请在「系统设置 → 隐私与安全性 → 辅助功能」允许当前程序，然后重启程序")
-            if not self._listen_allowed:
-                self._listen_allowed = self.q.CGRequestListenEventAccess()
-                if not self._listen_allowed:
-                    raise RuntimeError("F8 停止对战需要监听功能键，请在「系统设置 → 隐私与安全性 → 输入监控」允许当前程序，然后重启程序")
+            # Tk already owns NSApplication. The standalone CLI needs one for AppKit hit testing.
+            if threading.current_thread() is threading.main_thread():
+                self.kit.NSApplication.sharedApplication()
         self.app, self.window_id = self._find_window()
         self.pid = self.app.processIdentifier()
         if not read_only:
@@ -180,11 +223,22 @@ class MacDriver(DesktopDriver):
             raise InputPaused("游戏窗口已移动或缩放，请等待重新识别")
         if not _contains(client, point):
             raise PointOccluded("目标位置已移出炉石游戏区域")
-        for info in windows:  # WindowServer returns front-to-back order.
+        for info in windows:  # WindowServer includes transparent, click-through overlays.
             if info["kCGWindowNumber"] == self.window_id:
                 return
             if info.get("kCGWindowAlpha", 1) > 0 and _contains(_frame(info), point):
+                if self._point_hits_game(point):
+                    return
                 raise PointOccluded("目标位置被其他窗口遮挡，已暂停输入")
+
+    def _point_hits_game(self, point):
+        # Convert the Quartz global point using the primary display even for
+        # windows on a secondary monitor. Never guess from an overlay's name.
+        hit_test = getattr(self.kit.NSWindow, "windowNumberAtPoint_belowWindowWithWindowNumber_", None)
+        if not hit_test:
+            return False
+        height = self.q.CGDisplayBounds(self.q.CGMainDisplayID()).size.height
+        return hit_test((point[0], height - point[1]), 0) == self.window_id
 
     def capture(self):
         if self.read_only:
@@ -215,14 +269,17 @@ class MacDriver(DesktopDriver):
         point = self.q.CGEventGetLocation(event)
         return point.x, point.y
 
+    def _cursor_at(self, pos):
+        x, y = self._cursor()
+        return max(abs(x-pos[0]), abs(y-pos[1])) <= 2
+
     def _settle(self, pos):
         self.guard(pos)
         self._mouse(self.q.kCGEventMouseMoved, pos)
         deadline = time.monotonic() + .3
         while True:
             self.guard(pos)
-            x, y = self._cursor()
-            if max(abs(x-pos[0]), abs(y-pos[1])) <= 2:
+            if self._cursor_at(pos):
                 return
             if time.monotonic() >= deadline:
                 raise CursorNotSettled("鼠标未到达炉石内的目标位置")
@@ -236,6 +293,8 @@ class MacDriver(DesktopDriver):
         self._settle(pos)
         time.sleep(.12)
         self.guard(pos)
+        if not self._cursor_at(pos):
+            raise InputPaused("点击前鼠标已移开，已暂停输入")
         down = self.q.kCGEventRightMouseDown if right else self.q.kCGEventLeftMouseDown
         up = self.q.kCGEventRightMouseUp if right else self.q.kCGEventLeftMouseUp
         self._mouse(down, pos, right)

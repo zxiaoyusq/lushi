@@ -14,8 +14,9 @@ from lushi.config import Config
 def controller(tmp_path_factory):
     windows = tmp_path_factory.mktemp("windows-game")
     (windows / "Hearthstone.exe").touch()
-    config = Config(install_dir=str(windows))
+    config = Config(backend="windows", install_dir=str(windows))
     with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(ui, "BACKEND_LABELS", {"Windows 客户端": "windows", "MuMu 模拟器": "mumu"})
         patch.setattr(Config, "load", classmethod(lambda cls: replace(config)))
         patch.setattr(ui.LicenseManager, "status", lambda _: {"valid": True})
         patch.setattr(ui, "decks", lambda name: [{"name": str(name), "format": 2}])

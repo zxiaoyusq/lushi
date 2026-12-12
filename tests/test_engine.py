@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import json
+from pathlib import Path
 import time
 from types import SimpleNamespace
 import pytest
@@ -496,6 +497,247 @@ def test_stale_completed_log_does_not_dismiss_matching_screen(engine):
     assert engine.stats["phase"] == "匹配中"
 
 
+def mac_landing():
+    return Scene([TextBox("抵制不良游戏", .99, .37, .46), TextBox("注意自我保护", .99, .37, .52),
+                  TextBox("点击开始", .99, .5, .81)])
+
+
+def mac_hub():
+    return Scene([TextBox("传统对战活动", .99, .2, .15), TextBox("传统对战", .66, .51, .35),
+                  TextBox("传统对战", .99, .5, .34), TextBox("酒馆战棋", .99, .5, .44)])
+
+
+def mac_arena_hub():
+    hub = mac_hub()
+    hub.boxes.append(TextBox("竞技模式", .99, .5, .54))
+    return hub
+
+
+def mac_arena_ready():
+    return Scene([TextBox("竞技模式", .99, .407, .026), TextBox("最佳奖励", .99, .414, .327),
+                  TextBox("28张通票", .99, .747, .464), TextBox("查看套牌", .99, .519, .874),
+                  TextBox("开始", .99, .753, .765)])
+
+
+def mac_arena_entry():
+    return Scene([TextBox("最佳奖励", .99, .75, .24), TextBox("31张通票", .99, .78, .84),
+                  TextBox("使用通票", .99, .78, .9)])
+
+
+def mac_card_update():
+    return Scene([TextBox("以下卡牌有所变动", .99, .5, .25), TextBox("确定", .99, .51, .83)])
+
+
+def mac_card_ban():
+    return Scene([TextBox("卡牌禁用提示", .99, .5, .58), TextBox("这张牌已在竞技模式中被禁用", .99, .5, .64),
+                  TextBox("关闭", .99, .5, .73)])
+
+
+def mac_weekly():
+    recorded = Path(__file__).parent / "fixtures/weekly-popup-20261116.json"
+    return Scene([TextBox(**box) for box in json.loads(recorded.read_text(encoding="utf-8"))["boxes"]])
+
+
+@pytest.fixture
+def mac_probe(engine):
+    engine.config.backend = "macos"
+    engine.follower.poll = lambda: None
+    engine.driver.activate = lambda: None
+    engine.driver.foreground = lambda: True
+    return engine
+
+
+@pytest.mark.parametrize("destination", [mac_arena_ready, mac_arena_entry])
+def test_mac_click_test_stops_before_matching_or_spending_a_ticket(mac_probe, monkeypatch, destination):
+    e = mac_probe
+    e.config.mode = "arena"
+    e.config.arena_entries = 1
+    e.config.validate = lambda: None
+    driver = e.driver
+    frames = iter([mac_arena_hub(), Scene([]), destination()])
+    e.read_scene = lambda: next(frames)
+    e.menu_tick = lambda *_: pytest.fail("点击测试不能进入自动导航")
+    monkeypatch.setattr("lushi.licensing.LicenseManager", lambda: SimpleNamespace(
+        refresh_if_needed=lambda: None, require_valid=lambda: None))
+    monkeypatch.setattr("lushi.engine.mac_log_setup_issue", lambda *_: "")
+    monkeypatch.setattr("lushi.mac_driver.MacDriver", lambda *args, **kwargs: driver)
+    monkeypatch.setattr("lushi.engine.Vision", lambda: None)
+    monkeypatch.setattr("lushi.arena.ArenaController", lambda *_: pytest.fail("点击测试不能启动竞技场控制器"))
+    e.run(click_test=True)
+    assert driver.clicks == [((.5, .54), False)]
+    assert e.stats["actions"] == 1 and not e.awaiting_match
+    assert e.stats["phase"] == "已完成" and "竞技模式" in e.stats["message"]
+    assert e.events[-1]["event"] == "finished"
+
+
+@pytest.mark.parametrize("before,after,point,label", [
+    (mac_landing, mac_card_update, (.5, .81), "点击开始"),
+    (mac_card_update, mac_card_ban, (.51, .83), "卡牌变动通知"),
+    (mac_card_ban, mac_weekly, (.5, .73), "卡牌禁用提示"),
+    (mac_weekly, mac_arena_hub, (.5, .84), "每周任务通知"),
+])
+def test_mac_click_test_confirms_transition_without_dismissing_next_notice(mac_probe, before, after, point, label):
+    frames = iter([before(), after()])
+    mac_probe.read_scene = lambda: next(frames)
+    mac_probe._test_mac_click()
+    assert mac_probe.driver.clicks == [(point, False)]
+    assert mac_probe.stats["phase"] == "已完成" and label in mac_probe.stats["message"]
+
+
+@pytest.mark.parametrize("scene", [Scene([]), mac_hub(), mac_arena_entry(), mac_arena_ready(),
+                                    Scene([TextBox("正在匹配", .99, .5, .4)]),
+                                    Scene([TextBox("点击开始", .99, .5, .81)])])
+def test_mac_click_test_refuses_non_entry_screens(mac_probe, scene):
+    mac_probe.read_scene = lambda: scene
+    with pytest.raises(RuntimeError, match="未点击"):
+        mac_probe._test_mac_click()
+    assert not mac_probe.driver.clicks
+
+
+@pytest.mark.parametrize("change", ["duplicate", "outside", "low-score", "unrelated"])
+def test_mac_click_test_requires_one_verified_arena_button(mac_probe, change):
+    scene = mac_arena_hub()
+    if change == "duplicate": scene.boxes.append(TextBox("竞技场", .98, .51, .55))
+    if change == "outside": scene.boxes[-1].x = .9
+    if change == "low-score": scene.boxes[-1].score = .82
+    if change == "unrelated": scene.boxes[-1].text = "竞技模式活动"
+    mac_probe.read_scene = lambda: scene
+    with pytest.raises(RuntimeError, match="未点击"):
+        mac_probe._test_mac_click()
+    assert not mac_probe.driver.clicks
+
+
+@pytest.mark.parametrize("game_starts", ["before", "while-reading"])
+def test_mac_click_test_checks_for_live_game_again_before_click(mac_probe, game_starts):
+    polls = iter([state()] if game_starts == "before" else [GameState(), state()])
+    mac_probe.follower.poll = lambda: setattr(mac_probe.follower.parser, "state", next(polls))
+    mac_probe.read_scene = mac_arena_hub
+    with pytest.raises(RuntimeError, match="未结束的对局"):
+        mac_probe._test_mac_click()
+    assert not mac_probe.driver.clicks
+
+
+def test_mac_click_test_does_not_retry_an_unchanged_page(mac_probe):
+    mac_probe.read_scene = mac_arena_hub
+    with pytest.raises(RuntimeError, match="未确认页面跳转"):
+        mac_probe._test_mac_click()
+    assert mac_probe.driver.clicks == [((.5, .54), False)]
+    assert mac_probe.stats["phase"] != "已完成"
+
+
+@pytest.mark.parametrize("notice", [mac_card_update, mac_card_ban])
+@pytest.mark.parametrize("change", ["extra-control", "wrong-text", "low-score", "off-center", "missing-context",
+                                    "duplicate-title", "unreadable-title"])
+def test_mac_notices_never_grant_ambiguous_clicks_or_background_navigation(mac_probe, notice, change):
+    scene = notice()
+    if change == "duplicate-title": scene.boxes.append(scene.boxes[0])
+    if change == "unreadable-title": scene.boxes[0].score = .8
+    if change == "extra-control": scene.boxes.append(TextBox("购买", .99, .34, scene.boxes[-1].y))
+    if change == "wrong-text": scene.boxes[-1].text = "确认购买"
+    if change == "low-score": scene.boxes[-1].score = .89
+    if change == "off-center": scene.boxes[-1].x = .61
+    if change == "missing-context": scene.boxes[-2].x = .23
+    scene.boxes.extend(mac_arena_hub().boxes)
+    mac_probe.read_scene = lambda **_: scene
+    with pytest.raises(RuntimeError, match="未点击"):
+        mac_probe._test_mac_click()
+    mac_probe.menu_tick(GameState())
+    assert not mac_probe.driver.clicks
+
+
+def test_mac_game_menu_blocks_arena_controls_underneath(mac_probe):
+    from lushi.driver import InputPaused
+    scene = mac_arena_ready()
+    scene.boxes.append(TextBox("游戏菜单", .99, .5, .27))
+    mac_probe.vision = SimpleNamespace(read=lambda _: scene)
+    with pytest.raises(InputPaused, match="游戏菜单"):
+        mac_probe.recognize_scene(None)
+    assert not mac_probe.driver.clicks
+
+
+def test_mac_practice_deck_selection_never_starts_constructed(mac_probe):
+    scene = Scene([TextBox("选择套牌", .99, .47, .1), TextBox("练习模式", .99, .41, .04),
+                   TextBox("开始", .99, .75, .8)])
+    mac_probe.read_scene = lambda **_: scene
+    with pytest.raises(RuntimeError, match="练习模式"):
+        mac_probe.menu_tick(GameState())
+    assert not mac_probe.driver.clicks
+
+
+@pytest.mark.parametrize("mode", ["arena", "casual"])
+def test_mac_startup_notices_take_priority_over_game_navigation(mac_probe, mode):
+    mac_probe.config.mode = mode
+    if mode == "arena":
+        mac_probe.arena = SimpleNamespace(tick=lambda *_: pytest.fail("弹窗尚未关闭，不能进入竞技场"))
+    frames = iter([mac_card_update(), mac_card_ban()])
+    mac_probe.read_scene = lambda **_: next(frames)
+    mac_probe.menu_tick(GameState())
+    mac_probe.menu_tick(GameState())
+    assert mac_probe.driver.clicks == [((.51, .83), False), ((.5, .73), False)]
+
+
+@pytest.mark.parametrize("mode", ["casual", "standard", "wild"])
+def test_mac_constructed_entry_uses_verified_controls_and_limits_each_page(engine, mode):
+    engine.config.backend, engine.config.mode = "macos", mode
+    s = GameState()
+    for scene, label, point in [(mac_landing(), "点击开始", (.5, .81)), (mac_hub(), "传统对战", (.5, .34))]:
+        engine.read_scene = lambda save=False: scene
+        engine.driver.clicks.clear()
+        for _ in range(3):
+            engine.menu_tick(s)
+        with pytest.raises(RuntimeError, match=label):
+            engine.menu_tick(s)
+        assert engine.driver.clicks == [(point, False)] * 3
+
+
+@pytest.mark.parametrize("change", ["missing", "duplicate", "outside", "low-score", "unrelated", "no-notice"])
+def test_mac_landing_does_not_fall_through_to_stale_result(engine, change):
+    engine.config.backend = "macos"
+    scene = mac_landing()
+    if change == "missing": scene.boxes.pop()
+    if change == "duplicate": scene.boxes.append(scene.boxes[-1])
+    if change == "outside": scene.boxes[-1].x = .88
+    if change == "low-score": scene.boxes[-1].score = .65
+    if change == "unrelated": scene.boxes[-1].text = "点击开始购买"
+    if change == "no-notice": scene.boxes = scene.boxes[-1:]
+    engine.read_scene = lambda save=False: scene
+    s = GameState()
+    s.game.tags["STATE"] = "COMPLETE"
+    engine.completed.add(engine.completion_key(s))
+    engine.menu_tick(s)
+    assert not engine.driver.clicks and engine.navigation_tries == 0
+    assert engine.stats["phase"] == "等待炉石界面"
+
+
+@pytest.mark.parametrize("scene", [mac_landing(), mac_hub()])
+def test_mac_entry_keeps_retry_limit_across_blank_frames(engine, scene):
+    engine.config.backend = "macos"
+    frames = iter([scene, Scene([])] * 3 + [scene])
+    engine.read_scene = lambda save=False: next(frames)
+    s = GameState()
+    for _ in range(6):
+        engine.menu_tick(s)
+    with pytest.raises(RuntimeError, match="3 次"):
+        engine.menu_tick(s)
+    assert len(engine.driver.clicks) == 3
+
+
+@pytest.mark.parametrize("scene", [mac_landing(), mac_hub()])
+def test_mac_entry_propagates_focus_loss_and_stops_at_goal(engine, scene):
+    from lushi.driver import InputPaused
+    engine.config.backend = "macos"
+    engine.read_scene = lambda save=False: scene
+    def lose_focus(point):
+        raise InputPaused("炉石不在前台")
+    engine.driver.click = lose_focus
+    with pytest.raises(InputPaused, match="前台"):
+        engine.menu_tick(GameState())
+    assert engine.navigation_tries == 0
+    engine.stats["games"] = engine.config.max_games
+    engine.menu_tick(GameState())
+    assert engine.stop_event.is_set()
+
+
 def test_mode_selection_clicks_shield_above_caption(engine):
     s = GameState()
     engine.read_scene = lambda save=False: Scene([
@@ -567,7 +809,7 @@ def test_internal_completion_stop_keeps_completed_status(tmp_path, monkeypatch):
     monkeypatch.setattr("lushi.cards.Cards", FakeCards)
     monkeypatch.setattr("lushi.policy.Policy", lambda cards, strategy: None)
     events, pauses = [], []
-    config = Config()
+    config = Config(backend="windows")
     config.validate = lambda: None
     e = Engine(config, emit=events.append)
     e.follower = SimpleNamespace(poll=lambda: None, parser=SimpleNamespace(state=GameState()), generation=1)
@@ -733,6 +975,59 @@ def real_executor(engine, s):
 def choose_first_playable(s):
     playable = next((o for o in s.options if o.entity_id and o.legal), None)
     return Action(kind="play", source=playable.entity_id) if playable else Action()
+
+
+@pytest.mark.parametrize("backend, expected", [
+    ("macos", (.847, .456)), ("windows", (.8, .45)), ("mumu", (.8, .45)),
+])
+def test_end_turn_tracks_visible_button_on_mac_only(engine, backend, expected):
+    s = state()
+    real_executor(engine, s)
+    engine.config.backend = backend
+    engine.read_scene = lambda save=False: Scene([TextBox("结束回合", .95, .847, .456)])
+    engine.game_tick(s)
+    assert engine.driver.clicks == [(expected, False)]
+
+
+@pytest.mark.parametrize("boxes", [
+    [], [TextBox("结束回合", .64, .845, .45)], [TextBox("结束回合", .97, .5, .45)],
+    [TextBox("结束回合", .97, .845, .45), TextBox("结束回合", .93, .81, .44)],
+    [TextBox("结束回合", .97, .845, .45), TextBox("游戏菜单", .93, .50, .30)],
+])
+def test_mac_end_turn_never_falls_back_to_anchor(engine, boxes):
+    s = state()
+    real_executor(engine, s)
+    engine.config.backend = "macos"
+    engine.read_scene = lambda save=False: Scene(boxes)
+    with pytest.raises(RuntimeError, match="结束回合按钮"):
+        engine.execute(s, Action())
+    assert not engine.driver.clicks
+
+
+def test_mac_end_turn_revalidates_turn_after_reading_control(engine):
+    s = state()
+    real_executor(engine, s)
+    engine.config.backend = "macos"
+    def switch_player(save=False):
+        s.entity(2).tags["CURRENT_PLAYER"] = "0"
+        return Scene([TextBox("结束回合", .95, .847, .456)])
+    engine.read_scene = switch_player
+    assert engine.execute(s, Action()) is False
+    assert not engine.driver.clicks
+
+
+def test_mac_end_turn_retry_uses_fresh_position_after_cancelling(engine):
+    s = state()
+    real_executor(engine, s)
+    engine.config.backend = "macos"
+    engine.game_tick(s)
+    engine.pending["at"] -= 8
+    frames = iter([Scene([TextBox("结束回合", .99, .8, .45)]),
+                   Scene([TextBox("结束回合", .96, .847, .456)])])
+    engine.read_scene = lambda save=False: next(frames)
+    assert engine.check_pending(s) is False
+    assert [pt for pt, right in engine.driver.clicks if not right] == [(.8, .45), (.847, .456)]
+    assert engine.pending["retries"] == 1
 
 
 def test_unrecognized_source_skips_without_click_or_pending_then_uses_other_option(engine):

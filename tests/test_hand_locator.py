@@ -105,3 +105,21 @@ def test_small_unhovered_title_alone_is_not_enough_to_confirm():
     with pytest.raises(RuntimeError, match="无法在画面核对手牌"):
         engine.locate_hand(state, 10)
     assert reads[-1] is True
+
+
+@pytest.mark.parametrize("effect, y", [("空灵魂。", .899), ("虚空灵魂", .832)])
+def test_spell_mentioning_another_hand_card_is_not_its_title(effect, y):
+    # Mac, 960 x 600. The rightmost spell grants the intended spell.
+    wrong = Scene([title("虚空冲击", x=.606, y=.737, height=.034),
+                   title(effect, x=.599, y=y, height=.026)])
+    correct = Scene([title("虚空灵魂", x=.52, y=.737, height=.034)])
+    engine, state, _, reads, _ = setup_locator(["虚空灵魂", "虚空冲击"], [wrong, correct], (.57, .96))
+    engine.verify_hover_rules = lambda *_: pytest.fail("a different title rules out this card")
+    assert engine.locate_hand(state, 10) == pytest.approx((.518, .96))
+    assert len(reads) == 2
+
+
+def test_effect_line_below_title_region_is_never_a_title():
+    engine, state, *_ = setup_locator(["虚空灵魂"], [Scene([title("空灵魂。", y=.899, height=.026)])])
+    with pytest.raises(RuntimeError, match="无法在画面核对手牌"):
+        engine.locate_hand(state, 10)

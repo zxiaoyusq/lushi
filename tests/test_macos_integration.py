@@ -80,6 +80,21 @@ def test_observer_routes_to_mac_driver_and_closes_it(tmp_path, monkeypatch):
     assert not [event for event in events if event["event"] == "error"]
 
 
+def test_mac_automatic_play_refuses_to_start_with_disabled_logs(tmp_path, monkeypatch):
+    install = tmp_path / "Hearthstone"
+    executable = install / "Hearthstone.app/Contents/MacOS/Hearthstone"
+    executable.parent.mkdir(parents=True)
+    executable.touch()
+    monkeypatch.setattr("lushi.config.log_config_path", lambda: tmp_path / "missing-log.config")
+    monkeypatch.setattr("lushi.engine.DATA", tmp_path / "records")
+    monkeypatch.setattr("lushi.licensing.LicenseManager", lambda: SimpleNamespace(
+        refresh_if_needed=lambda: None, require_valid=lambda: None))
+    monkeypatch.setattr("lushi.mac_driver.MacDriver", lambda *args, **kw: pytest.fail("游戏日志须先配置"))
+    events = []
+    Engine(Config(backend="macos", install_dir=str(install)), events.append).run()
+    assert any(e["event"] == "error" and "启用游戏日志" in e["message"] for e in events)
+
+
 def test_mac_cli_diagnosis_uses_read_only_capture(tmp_path, monkeypatch):
     from lushi import __main__ as cli
     config = Config(backend="macos", install_dir=str(tmp_path / "Hearthstone.app"))
@@ -102,3 +117,48 @@ def test_mac_cli_diagnosis_uses_read_only_capture(tmp_path, monkeypatch):
     report = json.loads((tmp_path / "new/records/diagnostic.json").read_text(encoding="utf-8"))
     assert report["rect"] == [0, 20, 1000, 600] and calls == ["closed"]
     assert backend.deck_install(config) == str(tmp_path)
+
+
+def test_mac_cli_check_reports_permissions_without_starting_driver(tmp_path, monkeypatch, capsys):
+    from lushi import __main__ as cli
+    executable = tmp_path / "Hearthstone.app/Contents/MacOS/Hearthstone"
+    executable.parent.mkdir(parents=True)
+    executable.touch()
+    permissions = {"screen_capture": True, "accessibility": False, "input_monitoring": False}
+    monkeypatch.setattr(Config, "load", classmethod(lambda cls: cls(backend="macos", install_dir=str(tmp_path))))
+    monkeypatch.setattr("lushi.config.log_config_path", lambda: tmp_path / "log.config")
+    monkeypatch.setattr("lushi.mac_driver.mac_permissions", lambda: permissions)
+    monkeypatch.setattr("lushi.mac_driver.MacDriver", lambda *args: pytest.fail("check must be passive"))
+    monkeypatch.setattr(sys, "argv", ["lushi", "check"])
+    cli.main()
+    assert json.loads(capsys.readouterr().out)["mac_permissions"] == permissions
+
+
+@pytest.mark.parametrize("observe,scheduled", [(False, False), (False, True), (True, False)])
+def test_mac_missing_access_keeps_console_visible_and_never_starts_engine(monkeypatch, observe, scheduled):
+    from lushi.ui import App
+    from lushi.mac_driver import MAC_PERMISSIONS
+
+    permissions = {"screen_capture": not observe, "accessibility": False, "input_monitoring": False}
+    monkeypatch.setattr("lushi.mac_driver.mac_permissions", lambda: permissions)
+    monkeypatch.setattr("lushi.engine.Engine", lambda *a, **kw: pytest.fail("cannot create engine before permissions"))
+    phases, messages, tabs, stopped = [], [], [], []
+    app = SimpleNamespace(
+        running=False, license_busy=False, log_setup_busy=False, _save=lambda **kw: True,
+        config_data=Config(backend="macos"), license_manager=SimpleNamespace(status=lambda: {"valid": True}),
+        tabs=SimpleNamespace(select=tabs.append), _log=lambda *a: None,
+        phase_var=SimpleNamespace(set=phases.append, get=lambda: phases[-1]),
+        message_var=SimpleNamespace(set=messages.append),
+        mac_permission_buttons={k: SimpleNamespace(configure=lambda **kw: None) for k in MAC_PERMISSIONS},
+        mac_permission_label=SimpleNamespace(configure=lambda **kw: None), _disarm=lambda: stopped.append(True),
+        iconify=lambda: pytest.fail("missing permissions must remain visible"))
+    app._refresh_mac_permissions = lambda **kw: App._refresh_mac_permissions(app, **kw)
+    App._start(app, observe=observe, scheduled=scheduled)
+    assert tabs == [0] and phases == ["等待系统权限"] and bool(stopped) == scheduled
+    assert ("屏幕录制" in messages[-1]) == observe
+    assert ("辅助功能" in messages[-1]) != observe and ("输入监控" in messages[-1]) != observe
+    permissions["screen_capture"] = True
+    assert app._refresh_mac_permissions(observe=True) == ""
+    permissions.update(accessibility=True, input_monitoring=True)
+    assert app._refresh_mac_permissions() == ""
+    assert phases[-1] == "等待开始" and "已就绪" in messages[-1]

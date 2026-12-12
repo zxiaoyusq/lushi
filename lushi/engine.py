@@ -12,7 +12,7 @@ from difflib import SequenceMatcher
 from types import SimpleNamespace
 
 from .backend import deck_install, open_mumu
-from .config import CONSTRUCTED_MODES, RANKED_FORMATS, Config, DATA, decks, decks_for_mode, in_schedule
+from .config import CONSTRUCTED_MODES, RANKED_FORMATS, Config, DATA, decks, decks_for_mode, in_schedule, mac_log_setup_issue
 from .driver import FOREGROUND_PAUSE, WindowsDriver, Layout, InputPaused, EmergencyStop, neutral_pointer
 from .logs import LogFollower, client_data_version, queued_deck_code
 from .strategy_library import PATCH, POLICY_REVISION, current_card_rules, ladder_applies, ladder_cards_apply, snapshot_applies
@@ -32,6 +32,8 @@ class TimelinePanelNotVisible(RuntimeError):
 
 
 _TIMELINE_BUTTONS = {"TIME_000ta": "维持", "TIME_000tb": "回溯"}
+_MAC_NOTICE_LABELS = {"card_update": "卡牌变动通知", "card_ban": "卡牌禁用提示", "weekly_notice": "每周任务通知"}
+_MAC_ENTRY_LABELS = {"landing": "点击开始", "hub": "传统对战", **_MAC_NOTICE_LABELS}
 
 _PLAY_ALTERNATIVE_PROFILES = {
     "VAC_917t": ("SPELL", 1, "使一个随从获得+1/+2。", None, set()),
@@ -163,7 +165,7 @@ class Engine:
             if self.stop_event.wait(min(.1, max(0, deadline-time.monotonic()))):
                 raise EmergencyStop("停止指令")
 
-    def run(self, observe=False):
+    def run(self, observe=False, *, click_test=False):
         from .cards import Cards
         from .policy import Policy
         self.started = time.monotonic()
@@ -171,6 +173,8 @@ class Engine:
         self.session_file = DATA / ("session-"+datetime.now().strftime("%Y%m%d-%H%M%S")+".jsonl")
         try:
             self.config.validate()
+            if click_test and (observe or self.config.backend != "macos"):
+                raise RuntimeError("点击测试仅适用于 macOS 客户端，不能在只读观察中执行")
             if not observe:
                 from .licensing import LicenseManager
                 self.license_manager = LicenseManager()
@@ -191,11 +195,17 @@ class Engine:
                           backend="mumu", instance=device.instance.index)
             elif self.config.backend == "macos":
                 from .mac_driver import MacDriver
+                if not observe and (issue := mac_log_setup_issue(self.log_install_dir, self.config.mode)):
+                    raise RuntimeError(issue)
                 self.driver = MacDriver(self.stop_event, self.config.install_dir, read_only=observe)
             else:
                 self.driver = WindowsDriver(self.stop_event, self.config.install_dir, read_only=observe)
             if self.license_manager:
                 self.driver.authorization_check = self.license_manager.require_valid
+            if click_test:
+                self.vision = Vision()
+                self._test_mac_click()
+                return
             self.layout = Layout(self.config, self.driver)
             self.status("初始化", "加载本地认牌与决策引擎")
             self.cards = Cards()
@@ -381,6 +391,8 @@ class Engine:
             raise InputPaused("MuMu 炉石显示离线提示，已暂停当前战局动作")
         if scene.kind == "disconnected" and not offline:
             raise RuntimeError("游戏连接中断，请恢复连接后重新启动")
+        if self.config.backend == "macos" and scene.find("游戏菜单", exact=True, x_min=.35, x_max=.65):
+            raise InputPaused("游戏菜单已打开，关闭菜单后再继续操作")
         return scene
 
     def touch_preview_scene(self, point, *, delay=.45, save=False):
@@ -444,6 +456,81 @@ class Engine:
         self.pause(.7)
         return True
 
+    @staticmethod
+    def _mac_entry_point(scene, *, arena=False):
+        if scene.kind == "card_ban":
+            return scene.card_ban_close
+        if scene.kind == "card_update":
+            return scene.card_update_confirm
+        if scene.kind == "weekly_notice":
+            return scene.weekly_notice_dismiss
+        if scene.kind not in ("landing", "hub"):
+            return None
+        landing = scene.kind == "landing"
+        labels = ("点击开始",) if landing else ("竞技模式", "竞技场") if arena else ("传统对战",)
+        left, right, top, bottom = (.36, .64, .67, .90) if landing else (.35, .65, .23, .70 if arena else .60)
+        buttons = [(b.x, b.y) for b in scene.boxes if b.score >= .85 and normalized(b.text) in labels
+                   and left <= b.x <= right and top <= b.y <= bottom]
+        if len(buttons) != 1 or (landing and not scene.find("抵制不良游戏", "注意自我保护")):
+            return None
+        return buttons[0]
+
+    def _check_no_active_game(self):
+        self.follower.poll()
+        state = self.follower.parser.state
+        if state.created and not state.complete:
+            raise RuntimeError("检测到未结束的对局，已取消点击测试")
+
+    def _test_mac_click(self):
+        """One verified navigation click. Never enter the play or draft loop."""
+        self._check_no_active_game()
+        self.status("测试点击", "仅测试启动通知或大厅入口，不匹配、不使用通票。F8 停止。")
+        self.pause(1)
+        self.driver.activate()
+        for _ in range(10):
+            if self.driver.foreground():
+                break
+            self.pause(.1)
+        scene = self.read_scene()
+        point = self._mac_entry_point(scene, arena=True)
+        if not point:
+            raise RuntimeError("未确认安全的启动页、通知或主菜单按钮，本次未点击")
+        label = "竞技模式" if scene.kind == "hub" else _MAC_ENTRY_LABELS[scene.kind]
+        self.status("测试点击", f"已识别「{label}」，正在验证页面跳转")
+        self._check_no_active_game()
+        self.driver.click(point)
+        self.stats["actions"] += 1
+        expected = ({"arena_entry", "arena_ready", "arena_heroes", "arena_draft", "arena_rewards"}
+                    if scene.kind == "hub" else {"hub", *_MAC_NOTICE_LABELS} - {scene.kind})
+        for _ in range(8):
+            self.pause(.65)
+            after = self.read_scene()
+            if after.kind in expected:
+                self.status("已完成", f"点击测试通过。游戏已响应「{label}」，未匹配、未使用通票。")
+                return
+        raise RuntimeError(f"已点击一次「{label}」，未确认页面跳转。已停止，不会重复点击。")
+
+    def _mac_menu_entry(self, scene):
+        """Click only the identified entry control, once per fresh frame."""
+        if not self.ticket_goal_active and self.stats["games"] >= self.config.max_games:
+            self.status("已完成", "对局已结束，已返回炉石菜单")
+            self.stop_event.set()
+            return
+        label = _MAC_ENTRY_LABELS[scene.kind]
+        point = self._mac_entry_point(scene)
+        if not point:
+            if time.monotonic() - self.last_progress > 180:
+                raise RuntimeError(f"未能确认「{label}」按钮，请检查炉石画面")
+            self.status("等待炉石界面", f"正在等待可确认的「{label}」按钮")
+            self.pause(.7)
+            return
+        if self.navigation_tries >= 3:
+            raise RuntimeError(f"尝试点击「{label}」3 次后仍未确认页面跳转，已停止输入")
+        self.status("进入对战" if scene.kind == "hub" else "进入炉石", f"点击「{label}」（第 {self.navigation_tries + 1} 次）")
+        self.driver.click(point)
+        self.navigation_tries += 1
+        self.pause(2)
+
     def menu_tick(self, state):
         mumu = self.config.backend == "mumu"
         if not mumu and self.wait_for_match_retry():
@@ -479,6 +566,17 @@ class Engine:
             self.pause(5)
         scene = self.read_scene(save=state.complete, allow_reconnect=True) if mumu else self.read_scene(save=state.complete)
         kind = "mumu_offline" if mumu and scene.mumu_offline_notice else scene.kind
+        if (self.config.backend == "macos" and kind == "decks"
+                and scene.find("练习模式", exact=True, y_max=.2)):
+            raise RuntimeError("当前处于练习模式，请先返回主菜单再启动对战")
+        mac_constructed = self.config.backend == "macos" and self.config.mode in CONSTRUCTED_MODES
+        # A blank animation frame does not prove the previous click worked.
+        if mac_constructed and kind == "unknown" and self.last_scene in _MAC_ENTRY_LABELS:
+            if time.monotonic() - self.last_progress > 180:
+                raise RuntimeError("未能确认炉石已切换页面，请检查游戏画面")
+            self.status("等待炉石界面", "正在确认页面是否已切换")
+            self.pause(.6)
+            return
         if kind != self.last_scene:
             self.navigation_tries = 0
             self.last_scene = kind
@@ -512,6 +610,10 @@ class Engine:
             self.retry_after = time.monotonic()+120
             self.last_progress = self.retry_after
             self.status("等待重试", "客户端提示稍后重试，等待两分钟")
+            return
+        if self.config.backend == "macos" and (kind in ("card_update", "card_ban")
+                                                or mac_constructed and kind in _MAC_ENTRY_LABELS):
+            self._mac_menu_entry(scene)
             return
         if self.arena and self.arena.tick(scene, state):
             return
@@ -809,7 +911,21 @@ class Engine:
         self.play_alternative_plan = None
         kind = action.kind
         if kind == "end_turn":
-            self.driver.click(self.layout.anchor("end_turn"))
+            if self.config.backend == "macos":
+                # The button moves horizontally with the Mac window's aspect ratio.
+                # Re-read also on retry, after clearing any targeting overlay.
+                context = self.action_context(state, action)
+                scene = self.read_scene()
+                if not self.revalidate_action_context(state, context, action, phase="结束回合按钮识别"):
+                    return False
+                controls = [b for b in scene.boxes if normalized(b.text) == "结束回合"
+                            and b.score >= .55 and .70 <= b.x <= .95 and .35 <= b.y <= .55]
+                if (len(controls) != 1 or controls[0].score < .85
+                        or scene.find("对手回合", "游戏菜单", exact=True)):
+                    raise RuntimeError("未能唯一确认 macOS 的结束回合按钮，已暂停输入")
+                self.driver.click((controls[0].x, controls[0].y))
+            else:
+                self.driver.click(self.layout.anchor("end_turn"))
         elif kind == "attack":
             self.source_to_destination(self.layout.entity(state, action.source),
                                        self.layout.entity(state, action.target), .2)
@@ -1609,9 +1725,16 @@ class Engine:
                 score = SequenceMatcher(None, a, b).ratio()
                 other = max((SequenceMatcher(None, a, n).ratio() for n in names if n != b), default=0)
                 return score >= .82 and score-other >= .13
-            title_height = max((b.height for b in scene.boxes if .45 < b.y < .94 and .2 < b.x < .8
-                                and any(SequenceMatcher(None, normalized(b.text), n).ratio() >= .82 for n in names)), default=0)
-            matches = [b for b in scene.boxes if .45 < b.y < .94 and .2 < b.x < .8
+            # A spell's rules can name a different card in hand. A clear title
+            # above those rules takes precedence over every fallback match.
+            title_region = [b for b in scene.boxes if .45 < b.y < .86 and .2 < b.x < .8]
+            exact_titles = [b for b in title_region if b.score >= .85 and b.height >= .025
+                            and normalized(b.text) in names]
+            top_title = min(exact_titles, key=lambda b: b.y, default=None)
+            conflicting_title = top_title is not None and normalized(top_title.text) != normalized(wanted.name)
+            title_height = max((b.height for b in title_region
+                                if any(SequenceMatcher(None, normalized(b.text), n).ratio() >= .82 for n in names)), default=0)
+            matches = [b for b in title_region if not conflicting_title
                        and b.height >= max(.014, title_height*.70) and same_card(b.text) and b.score > .60]
             alternative_matches = [b for b in matches if normalized(b.text) == normalized(wanted.name) and b.score >= .85]
             if allowed_alternative and alternative_matches:
@@ -1628,11 +1751,12 @@ class Engine:
                 return candidate
             exact_duplicate_title = any(normalized(box.text) == normalized(wanted.name) and box.score >= .85
                                         and box.height >= .03 for box in matches)
-            if (not duplicate or allowed_coin or unique_stats and exact_duplicate_title) and self.verify_hover_stats(scene, wanted, hand):
+            if (not conflicting_title and (not duplicate or allowed_coin or unique_stats and exact_duplicate_title)
+                    and self.verify_hover_stats(scene, wanted, hand)):
                 self.emit("log", message="通过近似标题、完整短效果与三项当前数值核对手牌："+wanted.name,
                           entity=eid, position=index+1)
                 return candidate
-            if getattr(self, "cards", None) and getattr(self, "last_frame", None) is not None:
+            if not conflicting_title and getattr(self, "cards", None) and getattr(self, "last_frame", None) is not None:
                 rules = self.cards.get(wanted.card_id).get("text", "")
                 if rules:
                     live_stats = None
@@ -1657,7 +1781,7 @@ class Engine:
                                   **({"planned_source": eid, "allowed": coin_plan["allowed"]} if allowed_coin
                                      else {"entity": eid, "position": index+1}))
                         return candidate
-            if (not duplicate or allowed_coin) and self.verify_hover_rules(scene, wanted, hand):
+            if not conflicting_title and (not duplicate or allowed_coin) and self.verify_hover_rules(scene, wanted, hand):
                 self.emit("log", message="通过放大牌面效果核对长卡名："+wanted.name, entity=eid, position=index+1)
                 return candidate
             screenshot = None
@@ -1670,7 +1794,7 @@ class Engine:
                       screenshot=screenshot,
                       labels=[b.text for b in scene.boxes if .50 < b.y < .94 and .2 < b.x < .8])
             # Infer the horizontal correction from whichever neighbouring card was zoomed.
-            seen = [(b, i) for b in scene.boxes if .5 < b.y < .94 for i, card in enumerate(hand)
+            seen = [(b, i) for b in ([top_title] if top_title else title_region) for i, card in enumerate(hand)
                     if card.name and normalized(b.text) == normalized(card.name)]
             if seen:
                 box, actual = max(seen, key=lambda item: (item[0].height, -abs(item[1]-index)))
